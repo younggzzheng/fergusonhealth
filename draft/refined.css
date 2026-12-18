@@ -1,10 +1,15 @@
 /* Approved homepage refinement and shared reading scale, October 2026.
    Headings retain their hierarchy; normal copy/actions share one size. */
-:root{--copy-size:15px;--note-size:13px;--small-note-size:12px;--ui-logo-width:52px;--ui-logo-height:39px}
+:root{--copy-size:15px;--note-size:13px;--small-note-size:12px;--ui-logo-width:52px;--ui-logo-height:39px;--sticky-header-offset:112px}
 
 .site-header,.site-header .mobile-nav:not([hidden]){background:#edf2f8}
+.site-header{position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(26,45,86,.1)}
+.desktop-nav .header-booking{color:var(--accent);font-weight:650}
+.desktop-nav .header-booking:after{background:currentColor;transform:scaleX(1)}
+.mobile-nav .header-booking{color:var(--accent);font-weight:650}
+html{scroll-padding-top:var(--sticky-header-offset)}
 /* Main navigation starts at each section edge, without the previous footer. */
-html:has(#care:target,#about:target,#locations:target,#work:target){scroll-padding-top:0}
+html:has(#care:target,#about:target,#locations:target,#work:target){scroll-padding-top:var(--sticky-header-offset)}
 /* Section labels and Who We Are share the same readable original logo size. */
 .section-label{display:flex;align-items:center;gap:14px}
 .section-label .section-label-mark{width:var(--ui-logo-width);height:var(--ui-logo-height);flex:0 0 var(--ui-logo-width)}
@@ -26,11 +31,6 @@ html[lang=en] .hero-life{font-style:italic}
 html[lang=zh-CN]{--life-heading-size:clamp(39px,3.5vw,55px)}
 #care-title{font-size:var(--life-heading-size)}
 .hero-life{font-size:calc(var(--life-heading-size) * .9)}
-.hero .hero-actions{margin:0 0 30px;display:flex;flex-wrap:wrap;gap:18px 36px;max-width:none}
-.hero .hero-actions .calendar-shortcut{font-size:var(--copy-size);gap:14px;line-height:1.5;min-height:44px;margin-top:0}
-.hero .hero-actions .calendar-shortcut .link-circle{width:40px;height:40px;flex:0 0 40px;background:transparent;border-color:var(--accent);color:var(--ink)}
-.hero .hero-actions .calendar-shortcut svg{width:21px;height:21px}
-.hero .hero-actions .calendar-shortcut:hover .link-circle{background:transparent;transform:translateX(2px)}
 .hero .hero-team{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:6px 0 6px 38px}
 .hero .hero-team-heading{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 /* Reuse the original mark-only crop, without the logo's company lettering. */
@@ -122,14 +122,12 @@ html .hero .hero-team-heading .hero-who-title{margin:0;min-width:0}
   .hero .hero-bottom{margin-top:0}
 }
 @media(max-width:700px){
-  :root{--life-heading-size:49px;--ui-logo-width:44px;--ui-logo-height:33px}
+  :root{--life-heading-size:49px;--ui-logo-width:44px;--ui-logo-height:33px;--sticky-header-offset:104px}
   html[lang=zh-CN]{--life-heading-size:41px}
   .site-header .header-inner{height:91px}
   .hero{padding-top:36px;row-gap:30px}
   html .hero h1.practice-name{font-size:clamp(44px,13vw,52px);letter-spacing:-1px}
   .hero-life{line-height:1.25;margin-top:22px;letter-spacing:-.4px}
-  .hero .hero-actions{margin-bottom:24px}
-  .hero .hero-actions .calendar-shortcut{gap:14px}
   .hero .hero-team{padding-top:23px}
   .hero .hero-team-heading{gap:12px}
   .section-label{gap:12px}

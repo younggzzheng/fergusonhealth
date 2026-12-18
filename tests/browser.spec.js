@@ -1189,7 +1189,8 @@ test('clinic calendar date rules include both boundaries, the break and the conf
   expect(sessionFor('2026-11-07')).toEqual({ clinic: 'am-sino', time: 'allDay' });
   expect(sessionFor('2026-12-01')).toEqual({ clinic: 'parkway', time: '13:00–19:00' });
   expect(sessionFor('2026-12-15')).toEqual({ clinic: 'parkway', time: '13:00–19:00' });
-  for (const date of ['2026-12-16', '2026-12-18', '2026-12-31', '2027-01-04']) expect(sessionFor(date)).toBeNull();
+  for (const date of ['2026-12-16', '2026-12-18', '2026-12-31', '2027-01-02', '2027-01-03']) expect(sessionFor(date)).toBeNull();
+  for (const date of ['2027-01-01', '2027-01-04', '2027-01-29']) expect(sessionFor(date)).toEqual({ clinic: 'ferguson-med', time: 'online' });
   expect(daysInMonth(2026, 11).filter(day => day.session).map(({ date, session }) => [date, session.clinic, session.time])).toEqual([
     ['2026-12-01', 'parkway', '13:00–19:00'], ['2026-12-02', 'am-sino', 'allDay'],
     ['2026-12-04', 'parkway', '13:00–19:00'], ['2026-12-05', 'am-sino', 'allDay'],
@@ -1267,8 +1268,15 @@ test('collapsed calendar shows the right clinic QR, closes with Escape and retai
   await dialog.locator('.booking-close').click();
   await page.getByRole('button', { name: 'Next month', exact: true }).click();
   await expect(page.locator('#calendar-month')).toHaveText('January 2027');
-  await expect(calendar.locator('.calendar-session')).toHaveCount(0);
-  await expect(calendar.locator('.calendar-empty')).toBeVisible();
+  await expect(calendar.locator('.calendar-session')).toHaveCount(21);
+  await expect(calendar.locator('.calendar-empty')).toBeHidden();
+  await expect(calendar.locator('[data-date="2027-01-04"] button')).toHaveAttribute('data-clinic', 'ferguson-med');
+  await expect(calendar.locator('[data-date="2027-01-02"] button')).toHaveCount(0);
+  await calendar.locator('[data-date="2027-01-04"] button').click();
+  await expect(page.locator('#booking-clinic')).toHaveText('Online consultation');
+  await expect(dialog.locator('img')).toHaveAttribute('src', 'assets/ferguson-med-appointment-qr.jpg');
+  await expect(dialog.locator('#booking-note')).toContainText('not a booking mini-program');
+  await dialog.locator('.booking-close').click();
   await page.getByRole('button', { name: 'Previous month', exact: true }).click();
   await expect(page.locator('#calendar-month')).toHaveText('December 2026');
   await page.reload();
@@ -1295,8 +1303,8 @@ test('main navigation starts at each section edge in every language without chan
       if (isMobile) await page.locator('.menu-toggle').click();
       await page.locator(`${isMobile ? '#mobile-nav' : '.desktop-nav'} a[href="#${id}"]`).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
-      await expect(page.locator('html')).toHaveCSS('scroll-padding-top', '0px');
-      await expect.poll(() => page.locator(`#${id}`).evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThanOrEqual(1);
+      await expect(page.locator('html')).toHaveCSS('scroll-padding-top', originalPadding);
+      await expect.poll(() => page.locator(`#${id}`).evaluate((el, padding) => Math.abs(el.getBoundingClientRect().top - parseFloat(padding)), originalPadding)).toBeLessThanOrEqual(1);
       await expect(page.locator('#appointment-calendar')).not.toHaveAttribute('open');
     }
     await assertNoOverflow(page);
@@ -1306,20 +1314,21 @@ test('main navigation starts at each section edge in every language without chan
   // Reload keeps native fragment/history restoration; saved translations can
   // reflow after the browser restores the scroll position on a narrow screen.
   await expect(page).toHaveURL(/#locations$/);
-  await expect(page.locator('html')).toHaveCSS('scroll-padding-top', '0px');
+  await expect(page.locator('html')).toHaveCSS('scroll-padding-top', originalPadding);
   await expect(page.locator('#locations-title')).toBeInViewport();
-  await page.locator('.hero-actions [data-calendar-link]').click();
+  if (isMobile) await page.locator('.menu-toggle').click();
+  await page.locator(`${isMobile ? '#mobile-nav' : '.desktop-nav'} [data-calendar-link]`).click();
   await expect(page).toHaveURL(/#appointment-calendar$/);
   await expect(page.locator('html')).toHaveCSS('scroll-padding-top', originalPadding);
   await expect(page.locator('#appointment-calendar')).toHaveAttribute('open', '');
   await expect.poll(() => page.locator('#appointment-calendar').evaluate((el, padding) => Math.abs(el.getBoundingClientRect().top - parseFloat(padding)), originalPadding)).toBeLessThanOrEqual(1);
 });
 
-test('Find us navigation replaces the duplicate hero shortcut and the calendar opens in its new section', async ({ page, isMobile }) => {
+test('fixed Booking navigation opens the calendar in its section', async ({ page, isMobile }) => {
   await page.goto('/');
   await waitForRenderedPage(page);
   const calendar = page.locator('.appointment-calendar');
-  const shortcut = page.locator('.hero-actions [data-calendar-link]');
+  const shortcut = page.locator('.desktop-nav [data-calendar-link]');
   await expect(shortcut.locator('[data-i18n="heroCalendarCta"]')).toHaveText('Booking');
   await expect(calendar).not.toHaveAttribute('open');
   await expect(calendar.locator('.details-toggle')).toHaveCount(1);
@@ -1345,31 +1354,14 @@ test('Find us navigation replaces the duplicate hero shortcut and the calendar o
     expect(titleLayout.arrow.left).toBeGreaterThan(titleLayout.text.right);
     expect(Math.abs(titleLayout.arrow.left - titleLayout.text.right - 14)).toBeLessThanOrEqual(1);
     await expect(calendar.locator('summary')).toHaveCSS('justify-content', 'flex-start');
-    await expect(page.locator('.hero-actions a')).toHaveCount(1);
-    await expect(page.locator('.hero-actions a .link-circle')).toHaveCount(1);
-    await expect(page.locator('.hero-actions a svg use')).toHaveCount(1);
-    expect(await page.locator('.hero-actions a').evaluateAll(elements => elements.map(element => element.getAttribute('href')))).toEqual(['#appointment-calendar']);
+    await expect(page.locator('.hero-actions')).toHaveCount(0);
+    await expect(page.locator('.desktop-nav .header-booking')).toHaveCount(1);
     await expect(page.locator('[data-i18n="heroLocationsCta"]')).toHaveCount(0);
     await expect(page.locator('.desktop-nav [data-i18n="navLocations"]')).toHaveText({ en: 'Find us', zh: '咨询地点', fr: 'Nous trouver', de: 'Standorte', es: 'Encuéntranos' }[code]);
     await expect(page.locator('[data-i18n="locationsEyebrow"]')).not.toContainText('03 /');
     await expect(page.locator('[data-i18n="workEyebrow"]')).not.toContainText('04 /');
     await expect(shortcut).toHaveAttribute('href', '#appointment-calendar');
-    await expect(shortcut).toHaveCSS('border-bottom-style', 'none');
-    await expect(shortcut.locator('.link-circle')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-    await expect(shortcut.locator('.link-circle')).toHaveCSS('border-color', 'rgb(225, 137, 0)');
-    await expect(shortcut.locator('.link-circle')).toHaveCSS('border-radius', '50%');
-    await expect(shortcut.locator('svg')).toHaveCSS('stroke', 'rgb(26, 45, 86)');
-    await expect(shortcut.locator('svg')).toHaveCSS('transform', 'none');
-    await expect(shortcut.locator('[data-i18n="heroCalendarCta"]')).toHaveCSS('color', 'rgb(26, 45, 86)');
-    await shortcut.hover();
-    await expect(shortcut.locator('.link-circle')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-    const shortcutLayout = await shortcut.evaluate(link => ({
-      arrow: link.querySelector('.link-circle').getBoundingClientRect().toJSON(),
-      text: link.querySelector('[data-i18n="heroCalendarCta"]').getBoundingClientRect().toJSON(),
-      height: link.getBoundingClientRect().height,
-    }));
-    expect(shortcutLayout.arrow.right).toBeLessThan(shortcutLayout.text.left);
-    expect(shortcutLayout.height).toBeGreaterThanOrEqual(44);
+    await expect(shortcut).toHaveCSS('color', 'rgb(225, 137, 0)');
     await assertNoOverflow(page);
   }
   if (isMobile) await page.locator('.menu-toggle').click();
@@ -1378,9 +1370,12 @@ test('Find us navigation replaces the duplicate hero shortcut and the calendar o
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#locations$/);
   await expect(page.locator('#locations-title')).toBeInViewport();
-  await expect.poll(() => page.locator('#locations').evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThanOrEqual(1);
+  const stickyOffset = await page.locator('html').evaluate(el => getComputedStyle(el).scrollPaddingTop);
+  await expect.poll(() => page.locator('#locations').evaluate((el, padding) => Math.abs(el.getBoundingClientRect().top - parseFloat(padding)), stickyOffset)).toBeLessThanOrEqual(1);
   await expect(calendar).not.toHaveAttribute('open');
-  await shortcut.focus();
+  const activeShortcut = isMobile ? page.locator('#mobile-nav [data-calendar-link]') : shortcut;
+  if (isMobile) await page.locator('.menu-toggle').click();
+  await activeShortcut.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#appointment-calendar$/);
   await expect(calendar).toHaveAttribute('open', '');
@@ -1401,14 +1396,15 @@ test('Find us navigation replaces the duplicate hero shortcut and the calendar o
   await expect(calendar.locator('summary')).toBeInViewport();
   await calendar.locator('summary').click();
   await expect(calendar).not.toHaveAttribute('open');
-  await shortcut.click();
+  if (isMobile) await page.locator('.menu-toggle').click();
+  await activeShortcut.click();
   await expect(calendar).toHaveAttribute('open', '');
 });
 
 test('calendar uses plain plus/minus for touch and mouse while keyboard focus stays visible', async ({ page, isMobile }) => {
   await page.goto('/#appointment-calendar');
   await waitForRenderedPage(page);
-  const shortcut = page.locator('.hero-actions [data-calendar-link]');
+  const shortcut = page.locator(`${isMobile ? '#mobile-nav' : '.desktop-nav'} [data-calendar-link]`);
   const calendar = page.locator('.appointment-calendar');
   const summary = calendar.locator('summary');
   const toggle = summary.locator('.calendar-disclosure-icon');
@@ -1418,6 +1414,7 @@ test('calendar uses plain plus/minus for touch and mouse while keyboard focus st
   await expect(toggle).toHaveCSS('outline-style', 'none');
   await page.goto('/');
   await waitForRenderedPage(page);
+  if (isMobile) await page.locator('.menu-toggle').click();
   // Start with keyboard focus so the pointer action also covers a sticky ring.
   await shortcut.focus();
   await page.keyboard.press('Enter');
@@ -1467,9 +1464,9 @@ test('nine unnumbered service categories put hormone and menopause health first'
   await expect(cards.locator('.care-list li')).toHaveText([
     'Perimenopause and menopause care', 'Hormone replacement therapy (HRT)',
     'Polyendocrine Metabolic Ovarian Syndrome (PMOS, formerly PCOS) and endocrine assessment', 'Hormone-related changes in mood, sleep and weight',
-    'Breast cancer screening', 'Bone density and bone health', 'Cardiovascular and menopause-related risk assessment',
+    'Breast and gynecologic cancer screening', 'Bone density and bone health', 'Cardiovascular and menopause-related risk assessment',
     'Chronic conditions and hormone management', 'Weight and lifestyle medicine',
-    'Cervical cancer screening (HPV / TCT) and colposcopy', 'Menstrual disorders and endometrial disease',
+    'Cervical cancer screening (HPV / TCT), colposcopy and LEEP', 'Menstrual disorders and endometrial disease',
     'Uterine fibroids, ovarian cysts and endometriosis', 'Vaginitis and vulvar skin conditions',
     'Fertility evaluation and management', 'Preconception planning and counseling',
     'Early pregnancy care (up to 12 weeks)', 'High risk pregnancy consultation', 'Fertility preservation',
@@ -1501,8 +1498,8 @@ test('nine unnumbered service categories put hormone and menopause health first'
   ]);
   await expect(cards.locator('.care-list li')).toHaveText([
     '围绝经期与绝经管理', '激素替代治疗（HRT）', '多内分泌代谢性卵巢综合征（PMOS，原称多囊卵巢综合征）与内分泌评估', '激素相关情绪、睡眠与体重变化',
-    '乳腺癌筛查', '骨密度与骨健康', '心血管与绝经风险评估', '慢性病与激素管理', '体重与生活方式医学',
-    '宫颈癌筛查（HPV / TCT）与阴道镜检查', '月经异常与子宫内膜疾病', '子宫肌瘤、卵巢囊肿、内膜异位症', '阴道炎、外阴皮肤病',
+    '乳腺及妇科肿瘤筛查', '骨密度与骨健康', '心血管与绝经风险评估', '慢性病与激素管理', '体重与生活方式医学',
+    '宫颈癌筛查（HPV / TCT）、阴道镜检查及 LEEP', '月经异常与子宫内膜疾病', '子宫肌瘤、卵巢囊肿、内膜异位症', '阴道炎、外阴皮肤病',
     '生育力评估与管理', '备孕与孕前咨询', '早孕管理（至 12 周）', '高危妊娠咨询', '生育力保护',
     '宫内节育器（IUD）', '皮下埋植', '药物避孕个体化选择',
     '性疼痛（性交痛、阴道痉挛）', '外阴皮肤病（硬化性苔藓等）', '绝经相关泌尿生殖综合征（GSM）',

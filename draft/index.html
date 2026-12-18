@@ -25,7 +25,7 @@
     <div class="header-inner wrap">
       <a class="brand-logo" href="#" aria-label="Ferguson Women's Health home" data-i18n-aria-label="brandHome"><img src="assets/ferguson-logo.png" alt="Ferguson Women's Health · 弗阁笙健康管理" width="2481" height="1792"></a>
       <nav class="desktop-nav" aria-label="Main navigation" data-i18n-aria-label="mainNavigation">
-        <a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a>
+        <a class="header-booking" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Booking</a><a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a>
       </nav>
       <div class="header-actions">
         <div class="language-options" role="group" aria-label="Choose language" data-i18n-aria-label="languageChoice">
@@ -39,15 +39,12 @@
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav" type="button"><span></span><span></span></button>
       </div>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" data-i18n-aria-label="mobileNavigation" hidden><a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" data-i18n-aria-label="mobileNavigation" hidden><a class="header-booking" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Booking</a><a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
   </header>
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="hero-actions">
-          <a class="text-link calendar-shortcut" href="#appointment-calendar" data-calendar-link><span class="link-circle" aria-hidden="true"><svg><use href="#arrow"/></svg></span><span data-i18n="heroCalendarCta">Booking</span></a>
-        </div>
         <h1 class="practice-name" id="hero-title">Ferguson <span>Women’s Health</span></h1>
         <p class="hero-life" data-i18n-html="heroTitle">for every chapter<br> <em>of your life.</em></p>
       </div>
@@ -90,7 +87,7 @@
         <details class="care-item">
           <summary><h3 data-i18n="carePreventiveTitle">Women’s Preventive Health</h3><span class="details-toggle" aria-hidden="true"></span></summary>
           <ul class="care-list">
-            <li data-i18n="careBreastScreening">Breast cancer screening</li>
+            <li data-i18n="careBreastScreening">Breast and gynecologic cancer screening</li>
             <li data-i18n="careBone">Bone density and bone health</li>
             <li data-i18n="careCardiovascular">Cardiovascular and menopause-related risk assessment</li>
             <li data-i18n="careChronic">Chronic conditions and hormone management</li>
@@ -132,7 +129,7 @@
         <details class="care-item">
           <summary><h3 data-i18n="careGynecologyTitle">Gynecologic Care</h3><span class="details-toggle" aria-hidden="true"></span></summary>
           <ul class="care-list">
-            <li data-i18n="careCervicalScreening">Cervical cancer screening (HPV / TCT) and colposcopy</li>
+            <li data-i18n="careCervicalScreening">Cervical cancer screening (HPV / TCT), colposcopy and LEEP</li>
             <li data-i18n="careEndometrial">Menstrual disorders and endometrial disease</li>
             <li data-i18n="careGynecologicConditions">Uterine fibroids, ovarian cysts and endometriosis</li>
             <li data-i18n="careVaginitis">Vaginitis and vulvar skin conditions</li>
@@ -251,12 +248,13 @@
       </div>
       <div class="wrap">
         <details class="appointment-calendar" id="appointment-calendar">
-          <summary><span data-i18n="calendarTitle">Appointment calendar for Dr. Ferguson</span><span class="calendar-disclosure-icon details-toggle" aria-hidden="true"></span></summary>
+          <summary><span data-i18n="calendarTitle">Appointment calendar for Dr. Ferguson</span><span class="calendar-summary-action" aria-hidden="true"><span class="calendar-action-copy"><span class="calendar-action-open" data-i18n="calendarOpen">View calendar</span><span class="calendar-action-close" data-i18n="calendarCloseAction">Hide calendar</span></span><span class="calendar-disclosure-icon details-toggle"></span></span></summary>
           <div class="calendar-content">
             <p class="calendar-intro" data-i18n="calendarIntro">Choose a clinic session to view its WeChat booking code. All times are Shanghai time.</p>
             <div class="calendar-hours">
               <p><span class="clinic-dot am-sino" aria-hidden="true"></span><span data-i18n="calendarAmSinoHours">Am-Sino · Monday afternoons, Wednesdays &amp; Saturdays all day</span></p>
               <p><span class="clinic-dot parkway" aria-hidden="true"></span><span data-i18n="calendarParkwayHours">Parkway · Tuesdays &amp; Fridays, 13:00–19:00</span></p>
+              <p><span class="clinic-dot ferguson-med" aria-hidden="true"></span><span data-i18n="calendarOnlineHours">Online consultation · January weekdays, 17:00–19:00 Shanghai time</span></p>
             </div>
             <div class="calendar-toolbar">
               <button type="button" class="calendar-prev" aria-label="Previous month" data-i18n-aria-label="calendarPrevious"><span aria-hidden="true">←</span></button>

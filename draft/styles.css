@@ -51,11 +51,6 @@ html[lang=zh-CN]{--serif:'Songti SC','STSong','Noto Serif CJK SC',Georgia,serif}
 .hero-copy{padding-top:0;max-width:none}
 .hero h1{margin-bottom:32px}
 .hero-copy .text-link{margin-top:0;font-size:13px}
-.hero-actions{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:28px;width:100%;max-width:570px}
-.hero-actions .text-link{display:flex;min-height:44px;min-width:0;gap:14px;line-height:1.6}
-.hero-actions .text-link>span:first-child{min-width:0;overflow-wrap:anywhere}
-.hero-actions .link-circle{flex-shrink:0}
-@media(max-width:700px){.hero-actions{gap:20px}.hero-actions .text-link{gap:10px}.hero-actions .link-circle{width:32px;height:32px}}
 .hero-team{padding:48px 40px 40px;background:var(--sage);border:1px solid #e3e3dc;border-radius:220px 220px 8px 8px}
 .team-flower{display:block;width:48px;height:48px;margin:0 auto 22px;stroke:#8d99ad;stroke-width:1}
 .hero-who-title,html[lang=zh-CN] .hero-who-title{font-family:var(--sans);font-size:20px;line-height:1.5;letter-spacing:.3px;margin-bottom:12px}
@@ -266,9 +261,14 @@ html[lang=zh-CN] .contact-section h2{font-size:clamp(34px,3.1vw,44px);line-heigh
 .practice-phone a{display:inline-block;min-height:28px;white-space:nowrap;color:inherit}
 @media(max-width:700px){.practice-phone{font-size:14px}}
 .appointment-calendar{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.appointment-calendar summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;line-height:1.6;list-style:none;cursor:pointer}
+.appointment-calendar summary{display:flex;justify-content:flex-start;align-items:center;gap:20px;padding:22px 0;font-size:18px;line-height:1.6;list-style:none;cursor:pointer}
+.calendar-summary-action{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.calendar-action-copy{border-bottom:1px solid currentColor;line-height:1.45}
+.calendar-action-close{display:none}
+.appointment-calendar[open] .calendar-action-open{display:none}
+.appointment-calendar[open] .calendar-action-close{display:inline}
 .appointment-calendar summary::-webkit-details-marker{display:none}
-.appointment-calendar summary .details-toggle{width:18px;height:18px;flex:0 0 18px;color:var(--ink)}
+.appointment-calendar summary .details-toggle{width:18px;height:18px;flex:0 0 18px;color:currentColor}
 .appointment-calendar summary .details-toggle:before,.appointment-calendar summary .details-toggle:after{left:0;top:8px;width:18px}
 /* Keep keyboard focus on the compact control, not a frame around the full row. */
 .appointment-calendar summary:focus-visible{outline:none}
@@ -291,6 +291,8 @@ html[lang=zh-CN] .contact-section h2{font-size:clamp(34px,3.1vw,44px);line-heigh
 .calendar-days li{min-width:0;min-height:94px}
 .calendar-session{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;height:100%;min-height:94px;padding:12px;border:1px solid #cdd8e7;border-radius:6px;background:#edf2f8;text-align:left;cursor:pointer}
 .calendar-session.parkway{background:#eef5f2;border-color:#cbded8;color:#275e5b}
+.calendar-session.ferguson-med{background:#f2f6f5;border-color:#9fc9bd;color:#175e50}
+.clinic-dot.ferguson-med{background:#1d9e79}
 .calendar-session:hover{border-color:currentColor}
 .calendar-day-number{font-size:16px;line-height:1.4}
 .calendar-clinic{font-size:13px;line-height:1.5;font-weight:550}
@@ -308,7 +310,7 @@ html[lang=zh-CN] .contact-section h2{font-size:clamp(34px,3.1vw,44px);line-heigh
 .booking-dialog p{font-size:13px;line-height:1.8;color:var(--body);margin-top:12px}
 .booking-code{max-width:260px;padding:12px;background:#fff;margin:20px auto}
 .booking-code img{width:100%;height:auto}
-@media(max-width:700px){.calendar-weekdays,.calendar-days{gap:3px}.calendar-days li,.calendar-session{min-height:64px}.calendar-session{padding:8px 1px;align-items:center;text-align:center;gap:5px}.calendar-off{padding:8px 1px;text-align:center}.calendar-day-number{font-size:14px}.calendar-clinic{font-size:clamp(8px,2.4vw,11px);white-space:nowrap}.calendar-time{display:none}.calendar-hours{grid-template-columns:minmax(0,1fr);gap:8px}.calendar-toolbar h4{font-size:17px}.booking-dialog{padding:18px}}
+@media(max-width:700px){.calendar-weekdays,.calendar-days{gap:3px}.calendar-days li,.calendar-session{min-height:64px}.calendar-session{padding:8px 1px;align-items:center;text-align:center;gap:5px}.calendar-off{padding:8px 1px;text-align:center}.calendar-day-number{font-size:14px}.calendar-clinic{font-size:clamp(8px,2.4vw,11px);white-space:nowrap}.calendar-time{display:none}.calendar-hours{grid-template-columns:minmax(0,1fr);gap:8px}.calendar-toolbar h4{font-size:17px}.booking-dialog{padding:18px}.appointment-calendar summary{align-items:baseline;gap:12px}.calendar-summary-action{font-size:11px;gap:6px}}
 .effort-list{margin:32px 0 0;display:grid;gap:23px;max-width:450px}
 .effort-list dt{font-size:16px;font-weight:550;line-height:1.6}
 .effort-list dd{margin:6px 0 0;font-size:14px;line-height:1.9;color:var(--body)}

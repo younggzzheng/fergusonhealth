@@ -1,7 +1,10 @@
 (() => {
   'use strict';
   const translations = {
-    en: {},
+    en: {
+      calendarOnlineHours: 'Online consultation · January weekdays, 17:00–19:00 Shanghai time',
+      fergusonMedQrAlt: 'Ferguson Med online-consultation booking QR code'
+    },
     zh: {
       photoBlueShirtAlt: '吕医生手持麦克风演讲', photoLecternAlt: '吕医生在讲台上演讲',
       wecareEyebrow: '日常健康与生活', wecareShopLabel: '微店',
@@ -30,8 +33,8 @@
       careClosing: '了解您的需要，陪伴每一个阶段。', aboutClosing: '专业始于经验，关怀始于倾听。', locationsClosing: '为健康，留一点时间。', workClosing: '分享知识，连接社区。', contactClosing: '欢迎提问，从交流开始。',
       careEyebrow: '咨询领域', careTitle: '陪伴每一个<br><em>不同的你。</em>',
       careHormoneTitle: '激素与更年期', careMenopause: '围绝经期与绝经管理', careHRT: '激素替代治疗（HRT）', carePMOS: '多内分泌代谢性卵巢综合征（PMOS，原称多囊卵巢综合征）与内分泌评估', careHormoneChanges: '激素相关情绪、睡眠与体重变化',
-      careGynecologyTitle: '妇科咨询', careCervicalScreening: '宫颈癌筛查（HPV / TCT）与阴道镜检查', careEndometrial: '月经异常与子宫内膜疾病', careGynecologicConditions: '子宫肌瘤、卵巢囊肿、内膜异位症', careVaginitis: '阴道炎、外阴皮肤病',
-      careBreastScreening: '乳腺癌筛查',
+      careGynecologyTitle: '妇科咨询', careCervicalScreening: '宫颈癌筛查（HPV / TCT）、阴道镜检查及 LEEP', careEndometrial: '月经异常与子宫内膜疾病', careGynecologicConditions: '子宫肌瘤、卵巢囊肿、内膜异位症', careVaginitis: '阴道炎、外阴皮肤病',
+      careBreastScreening: '乳腺及妇科肿瘤筛查',
       careFertilityTitle: '生育与生殖', careFertilityAssessment: '生育力评估与管理', carePreconception: '备孕与孕前咨询', careEarlyPregnancy: '早孕管理（至 12 周）', careHighRiskPregnancy: '高危妊娠咨询', careFertilityPreservation: '生育力保护',
       careContraceptionTitle: '避孕与家庭计划', careIUD: '宫内节育器（IUD）', careImplant: '皮下埋植', careContraceptiveMedication: '药物避孕个体化选择',
       careSexualTitle: '性健康与外阴阴道健康', careSexualPain: '性疼痛（性交痛、阴道痉挛）', careVulvarSkin: '外阴皮肤病（硬化性苔藓等）', careGSM: '绝经相关泌尿生殖综合征（GSM）',
@@ -57,8 +60,8 @@
       contactLabel: '一般咨询：',
       locationsTitle: '咨询地点', clinic1Name: '1. 美华丁香门诊部', clinic1Address: '华山路800号<br>丁香公寓6号裙楼3层', clinic1Entrance: '（入口在镇宁路上）', clinic1Appointment: '微信扫码预约', clinic2Name: '2. 百汇新天地医疗中心', clinic2Address: '淮海中路138号<br>上海广场3楼', clinic2Appointment: '微信扫码预约',
       clinicCity: '中国 · 上海', calendarTitle: '吕明旭医生出诊月历', calendarIntro: '点击出诊项，查看对应门诊的微信预约二维码。所有时间均为上海时间。',
-      calendarAmSinoHours: '美华 · 周一下午，周三与周六全天', calendarParkwayHours: '百汇 · 周二与周五，13:00–19:00',
-      calendarPrevious: '上个月', calendarNext: '下个月', calendarEmpty: '本月暂无出诊安排。',
+      calendarAmSinoHours: '美华 · 周一下午，周三与周六全天', calendarParkwayHours: '百汇 · 周二与周五，13:00–19:00', calendarOnlineHours: '线上咨询 · 一月工作日，17:00–19:00（上海时间）', fergusonMedQrAlt: 'Ferguson Med 线上咨询预约二维码',
+      calendarPrevious: '上个月', calendarNext: '下个月', calendarOpen: '查看月历', calendarCloseAction: '收起月历', calendarEmpty: '本月暂无出诊安排。',
       calendarNote: '出诊安排仅供参考，不代表可预约名额。请在门诊小程序中确认日期与预约情况。', calendarClose: '关闭',
       calendarBookingHelp: '请用微信扫码，或保存二维码后在微信中识别预约。', calendarBookingNote: '此二维码进入门诊预约小程序。请在小程序中选择吕明旭医生，并确认预约日期。',
       connectedTitle: '保持联系', wechatTitle: '官方微信公众号', wechatBody: '扫码关注，获取最新资讯。', socialXiaohongshu: '小红书', footerMessage: 'Because We Care', backTop: '返回顶部', languageChoice: '选择语言'
@@ -89,8 +92,8 @@
       careClosing: 'Comprendre vos besoins. Vous accompagner à chaque étape.', aboutClosing: 'Une expérience à votre écoute. Des soins qui vous ressemblent.', locationsClosing: 'Du temps pour votre santé.', workClosing: 'Partager les connaissances. Relier les communautés.', contactClosing: 'Vos questions sont les bienvenues. Le lien commence ici.',
       careEyebrow: 'Nos domaines de soins', careTitle: 'Des soins qui évoluent<br><em>avec vous.</em>',
       careHormoneTitle: 'Santé hormonale et ménopause', careMenopause: 'Accompagnement de la périménopause et de la ménopause', careHRT: 'Traitement hormonal substitutif (HRT)', carePMOS: 'PMOS (Polyendocrine Metabolic Ovarian Syndrome, anciennement PCOS) et évaluation endocrinienne', careHormoneChanges: 'Changements de l’humeur, du sommeil et du poids liés aux hormones',
-      careGynecologyTitle: 'Soins gynécologiques', careCervicalScreening: 'Dépistage du cancer du col de l’utérus (HPV / TCT) et colposcopie', careEndometrial: 'Troubles menstruels et maladies de l’endomètre', careGynecologicConditions: 'Fibromes utérins, kystes ovariens et endométriose', careVaginitis: 'Vaginite et affections cutanées de la vulve',
-      careBreastScreening: 'Dépistage du cancer du sein',
+      careGynecologyTitle: 'Soins gynécologiques', careCervicalScreening: 'Dépistage du cancer du col de l’utérus (HPV / TCT), colposcopie et LEEP', careEndometrial: 'Troubles menstruels et maladies de l’endomètre', careGynecologicConditions: 'Fibromes utérins, kystes ovariens et endométriose', careVaginitis: 'Vaginite et affections cutanées de la vulve',
+      careBreastScreening: 'Dépistage des cancers du sein et gynécologiques',
       careFertilityTitle: 'Santé reproductive et fertilité', careFertilityAssessment: 'Évaluation et prise en charge de la fertilité', carePreconception: 'Préparation à la grossesse et conseil préconceptionnel', careEarlyPregnancy: 'Suivi du début de grossesse (jusqu’à 12 semaines)', careHighRiskPregnancy: 'Consultation pour grossesse à haut risque', careFertilityPreservation: 'Préservation de la fertilité',
       careContraceptionTitle: 'Contraception et planification familiale', careIUD: 'Dispositifs intra-utérins (DIU)', careImplant: 'Implants contraceptifs', careContraceptiveMedication: 'Choix individualisé des médicaments contraceptifs',
       careSexualTitle: 'Santé sexuelle et vulvovaginale', careSexualPain: 'Douleurs sexuelles (dyspareunie et vaginisme)', careVulvarSkin: 'Affections cutanées de la vulve (dont le lichen scléreux)', careGSM: 'Syndrome génito-urinaire de la ménopause (GSM)',
@@ -113,8 +116,8 @@
       contactLabel: 'Renseignements généraux :',
       locationsTitle: 'Où nous trouver', clinic1Name: '1. Am-Sino Ding Xiang Clinic', clinic1Address: '3e étage, bâtiment 6,<br>800 Hua Shan Road', clinic1Entrance: '(Entrée sur Zhen Ning Road)', clinic1Appointment: 'Scannez avec WeChat pour réserver', clinic2Name: '2. Parkway MediCentre Xintiandi', clinic2Address: '3e étage, Shanghai Plaza,<br>138 Middle Huaihai Road.', clinic2Appointment: 'Scannez avec WeChat pour réserver',
       clinicCity: 'Shanghai, Chine', calendarTitle: 'Calendrier des consultations du Dr Ferguson', calendarIntro: 'Choisissez une consultation pour afficher le code de réservation WeChat de la clinique. Tous les horaires sont ceux de Shanghai.',
-      calendarAmSinoHours: 'Am-Sino · Lundi après-midi, mercredi et samedi toute la journée', calendarParkwayHours: 'Parkway · Mardi et vendredi, 13 h–19 h',
-      calendarPrevious: 'Mois précédent', calendarNext: 'Mois suivant', calendarEmpty: 'Aucune consultation prévue ce mois-ci.',
+      calendarAmSinoHours: 'Am-Sino · Lundi après-midi, mercredi et samedi toute la journée', calendarParkwayHours: 'Parkway · Mardi et vendredi, 13 h–19 h', calendarOnlineHours: 'Consultation en ligne · jours ouvrés de janvier, 17 h–19 h, heure de Shanghai', fergusonMedQrAlt: 'Code QR Ferguson Med pour une consultation en ligne',
+      calendarPrevious: 'Mois précédent', calendarNext: 'Mois suivant', calendarOpen: 'Voir le calendrier', calendarCloseAction: 'Masquer le calendrier', calendarEmpty: 'Aucune consultation prévue ce mois-ci.',
       calendarNote: 'Ce calendrier indique les jours de consultation, pas les créneaux disponibles. Confirmez les dates et les disponibilités dans le mini-programme de la clinique.', calendarClose: 'Fermer',
       calendarBookingHelp: 'Scannez ce code avec WeChat, ou enregistrez-le puis ouvrez-le dans WeChat pour réserver.', calendarBookingNote: 'Ce code ouvre le mini-programme de réservation de la clinique. Sélectionnez Dr Lu-Ferguson et confirmez la date du rendez-vous.',
       connectedTitle: 'Restons en contact', wechatTitle: 'Compte officiel WeChat', wechatBody: 'Scannez pour suivre les actualités.', socialXiaohongshu: 'Xiaohongshu · 小红书', footerMessage: 'Because We Care', backTop: 'Retour en haut'
@@ -145,8 +148,8 @@
       careClosing: 'Ihre Bedürfnisse verstehen. Jede Lebensphase begleiten.', aboutClosing: 'Erfahrung, die zuhört. Versorgung, die persönlich ist.', locationsClosing: 'Zeit für Ihre Gesundheit.', workClosing: 'Wissen teilen. Gemeinschaften verbinden.', contactClosing: 'Ihre Fragen sind willkommen. Hier beginnt der Austausch.',
       careEyebrow: 'Unsere Leistungen', careTitle: 'Versorgung, die<br><em>mit Ihnen wächst.</em>',
       careHormoneTitle: 'Hormongesundheit und Wechseljahre', careMenopause: 'Begleitung in der Perimenopause und Menopause', careHRT: 'Hormonersatztherapie (HRT)', carePMOS: 'PMOS (Polyendocrine Metabolic Ovarian Syndrome, früher PCOS) und endokrinologische Abklärung', careHormoneChanges: 'Hormonbedingte Veränderungen von Stimmung, Schlaf und Gewicht',
-      careGynecologyTitle: 'Gynäkologische Versorgung', careCervicalScreening: 'Gebärmutterhalskrebs-Früherkennung (HPV / TCT) und Kolposkopie', careEndometrial: 'Menstruationsstörungen und Erkrankungen der Gebärmutterschleimhaut', careGynecologicConditions: 'Gebärmuttermyome, Eierstockzysten und Endometriose', careVaginitis: 'Vaginitis und Hauterkrankungen der Vulva',
-      careBreastScreening: 'Brustkrebsfrüherkennung',
+      careGynecologyTitle: 'Gynäkologische Versorgung', careCervicalScreening: 'Gebärmutterhalskrebs-Früherkennung (HPV / TCT), Kolposkopie und LEEP', careEndometrial: 'Menstruationsstörungen und Erkrankungen der Gebärmutterschleimhaut', careGynecologicConditions: 'Gebärmuttermyome, Eierstockzysten und Endometriose', careVaginitis: 'Vaginitis und Hauterkrankungen der Vulva',
+      careBreastScreening: 'Brust- und gynäkologische Krebsfrüherkennung',
       careFertilityTitle: 'Reproduktive Gesundheit und Fertilität', careFertilityAssessment: 'Fertilitätsdiagnostik und -management', carePreconception: 'Kinderwunschplanung und präkonzeptionelle Beratung', careEarlyPregnancy: 'Betreuung in der frühen Schwangerschaft (bis zur 12. Woche)', careHighRiskPregnancy: 'Beratung bei Risikoschwangerschaften', careFertilityPreservation: 'Fertilitätserhalt',
       careContraceptionTitle: 'Verhütung und Familienplanung', careIUD: 'Intrauterinpessare (IUDs)', careImplant: 'Verhütungsimplantate', careContraceptiveMedication: 'Individuelle Auswahl von Verhütungsmedikamenten',
       careSexualTitle: 'Sexuelle und vulvovaginale Gesundheit', careSexualPain: 'Schmerzen beim Sex (Dyspareunie und Vaginismus)', careVulvarSkin: 'Hauterkrankungen der Vulva (einschließlich Lichen sclerosus)', careGSM: 'Genitourinäres Menopausensyndrom (GSM)',
@@ -169,8 +172,8 @@
       contactLabel: 'Allgemeine Anfragen:',
       locationsTitle: 'Wo Sie uns finden', clinic1Name: '1. Am-Sino Ding Xiang Clinic', clinic1Address: '3. Etage, Gebäude 6,<br>800 Hua Shan Road', clinic1Entrance: '(Eingang an der Zhen Ning Road)', clinic1Appointment: 'Mit WeChat scannen und Termin buchen', clinic2Name: '2. Parkway MediCentre Xintiandi', clinic2Address: '3. Etage, Shanghai Plaza,<br>138 Middle Huaihai Road.', clinic2Appointment: 'Mit WeChat scannen und Termin buchen',
       clinicCity: 'Shanghai, China', calendarTitle: 'Sprechstundenkalender von Dr. Ferguson', calendarIntro: 'Wählen Sie eine Sprechstunde, um den WeChat-Buchungscode der Klinik anzuzeigen. Alle Zeiten gelten für Shanghai.',
-      calendarAmSinoHours: 'Am-Sino · Montagnachmittag, Mittwoch und Samstag ganztägig', calendarParkwayHours: 'Parkway · Dienstag und Freitag, 13:00–19:00 Uhr',
-      calendarPrevious: 'Voriger Monat', calendarNext: 'Nächster Monat', calendarEmpty: 'Für diesen Monat sind keine Sprechstunden geplant.',
+      calendarAmSinoHours: 'Am-Sino · Montagnachmittag, Mittwoch und Samstag ganztägig', calendarParkwayHours: 'Parkway · Dienstag und Freitag, 13:00–19:00 Uhr', calendarOnlineHours: 'Online-Sprechstunde · werktags im Januar, 17:00–19:00 Uhr (Shanghai)', fergusonMedQrAlt: 'Ferguson-Med-QR-Code für Online-Sprechstunden',
+      calendarPrevious: 'Voriger Monat', calendarNext: 'Nächster Monat', calendarOpen: 'Kalender ansehen', calendarCloseAction: 'Kalender ausblenden', calendarEmpty: 'Für diesen Monat sind keine Sprechstunden geplant.',
       calendarNote: 'Der Kalender zeigt Sprechstunden, keine verfügbaren Termine. Bitte bestätigen Sie Datum und Verfügbarkeit im Mini-Programm der Klinik.', calendarClose: 'Schließen',
       calendarBookingHelp: 'Scannen Sie den Code mit WeChat oder speichern und öffnen Sie ihn dort, um einen Termin zu buchen.', calendarBookingNote: 'Dieser Code führt zum Buchungs-Mini-Programm der Klinik. Wählen Sie Dr. Lu-Ferguson und bestätigen Sie dort das Termindatum.',
       connectedTitle: 'Bleiben wir in Kontakt', wechatTitle: 'Offizielles WeChat-Konto', wechatBody: 'Für Neuigkeiten scannen und folgen.', socialXiaohongshu: 'Xiaohongshu · 小红书', footerMessage: 'Because We Care', backTop: 'Nach oben'
@@ -201,8 +204,8 @@
       careClosing: 'Comprender tus necesidades. Acompañarte en cada etapa.', aboutClosing: 'Experiencia que escucha. Atención que se siente personal.', locationsClosing: 'Tiempo para tu salud.', workClosing: 'Compartir conocimientos. Conectar comunidades.', contactClosing: 'Tus preguntas son bienvenidas. Aquí empieza el diálogo.',
       careEyebrow: 'Áreas de atención', careTitle: 'Una atención que crece<br><em>contigo.</em>',
       careHormoneTitle: 'Salud hormonal y menopausia', careMenopause: 'Atención en la perimenopausia y la menopausia', careHRT: 'Terapia hormonal sustitutiva (HRT)', carePMOS: 'PMOS (Polyendocrine Metabolic Ovarian Syndrome, antes PCOS) y evaluación endocrina', careHormoneChanges: 'Cambios del ánimo, el sueño y el peso relacionados con las hormonas',
-      careGynecologyTitle: 'Atención ginecológica', careCervicalScreening: 'Cribado del cáncer de cuello uterino (HPV / TCT) y colposcopia', careEndometrial: 'Trastornos menstruales y enfermedades del endometrio', careGynecologicConditions: 'Miomas uterinos, quistes ováricos y endometriosis', careVaginitis: 'Vaginitis y enfermedades de la piel de la vulva',
-      careBreastScreening: 'Cribado del cáncer de mama',
+      careGynecologyTitle: 'Atención ginecológica', careCervicalScreening: 'Cribado del cáncer de cuello uterino (HPV / TCT), colposcopia y LEEP', careEndometrial: 'Trastornos menstruales y enfermedades del endometrio', careGynecologicConditions: 'Miomas uterinos, quistes ováricos y endometriosis', careVaginitis: 'Vaginitis y enfermedades de la piel de la vulva',
+      careBreastScreening: 'Cribado del cáncer de mama y ginecológico',
       careFertilityTitle: 'Salud reproductiva y fertilidad', careFertilityAssessment: 'Evaluación y manejo de la fertilidad', carePreconception: 'Planificación y asesoramiento antes del embarazo', careEarlyPregnancy: 'Atención al inicio del embarazo (hasta las 12 semanas)', careHighRiskPregnancy: 'Consulta sobre embarazo de alto riesgo', careFertilityPreservation: 'Preservación de la fertilidad',
       careContraceptionTitle: 'Anticoncepción y planificación familiar', careIUD: 'Dispositivos intrauterinos (DIU)', careImplant: 'Implantes anticonceptivos', careContraceptiveMedication: 'Elección individualizada de medicamentos anticonceptivos',
       careSexualTitle: 'Salud sexual y vulvovaginal', careSexualPain: 'Dolor sexual (dispareunia y vaginismo)', careVulvarSkin: 'Enfermedades de la piel de la vulva (incluido el liquen escleroso)', careGSM: 'Síndrome genitourinario de la menopausia (GSM)',
@@ -225,8 +228,8 @@
       contactLabel: 'Consultas generales:',
       locationsTitle: 'Dónde encontrarnos', clinic1Name: '1. Am-Sino Ding Xiang Clinic', clinic1Address: '3.ª planta, edificio 6,<br>800 Hua Shan Road', clinic1Entrance: '(Entrada por Zhen Ning Road)', clinic1Appointment: 'Escanea con WeChat para pedir cita', clinic2Name: '2. Parkway MediCentre Xintiandi', clinic2Address: '3.ª planta, Shanghai Plaza,<br>138 Middle Huaihai Road.', clinic2Appointment: 'Escanea con WeChat para pedir cita',
       clinicCity: 'Shanghái, China', calendarTitle: 'Calendario de consultas de la Dra. Ferguson', calendarIntro: 'Elige una consulta para ver el código de reserva de WeChat de la clínica. Todos los horarios corresponden a Shanghái.',
-      calendarAmSinoHours: 'Am-Sino · Lunes por la tarde, miércoles y sábados todo el día', calendarParkwayHours: 'Parkway · Martes y viernes, 13:00–19:00',
-      calendarPrevious: 'Mes anterior', calendarNext: 'Mes siguiente', calendarEmpty: 'No hay consultas programadas este mes.',
+      calendarAmSinoHours: 'Am-Sino · Lunes por la tarde, miércoles y sábados todo el día', calendarParkwayHours: 'Parkway · Martes y viernes, 13:00–19:00', calendarOnlineHours: 'Consulta en línea · días laborables de enero, 17:00–19:00 (hora de Shanghái)', fergusonMedQrAlt: 'Código QR de Ferguson Med para consultas en línea',
+      calendarPrevious: 'Mes anterior', calendarNext: 'Mes siguiente', calendarOpen: 'Ver calendario', calendarCloseAction: 'Ocultar calendario', calendarEmpty: 'No hay consultas programadas este mes.',
       calendarNote: 'El calendario indica las consultas, no las citas disponibles. Confirma las fechas y la disponibilidad en el miniprograma de la clínica.', calendarClose: 'Cerrar',
       calendarBookingHelp: 'Escanea este código con WeChat, o guárdalo y ábrelo en WeChat para pedir cita.', calendarBookingNote: 'Este código abre el miniprograma de reservas de la clínica. Selecciona a la Dra. Lu-Ferguson y confirma allí la fecha de tu cita.',
       connectedTitle: 'Sigamos en contacto', wechatTitle: 'Cuenta oficial de WeChat', wechatBody: 'Escanea para seguir las novedades.', socialXiaohongshu: 'Xiaohongshu · 小红书', footerMessage: 'Because We Care', backTop: 'Volver arriba'
@@ -266,9 +269,9 @@
   const calendar = window.FergusonCalendar.init();
   window.FergusonPhotos.init();
   const calendarTimes = {
-    en: { afternoon: 'Afternoon', allDay: 'All day' }, zh: { afternoon: '下午', allDay: '全天', 'am-sino': '美华', parkway: '百汇' },
-    fr: { afternoon: 'Après-midi', allDay: 'Journée' }, de: { afternoon: 'Nachmittag', allDay: 'Ganztägig' },
-    es: { afternoon: 'Por la tarde', allDay: 'Todo el día' }
+    en: { afternoon: 'Afternoon', allDay: 'All day', online: '17:00–19:00 Shanghai time', 'ferguson-med': 'Online consultation', onlineBookingHelp: 'Scan to add Ferguson Medical on WeChat.', onlineBookingNote: 'Our team will help arrange your consultation. Consultation fee: RMB 500–800, depending on complexity.' }, zh: { afternoon: '下午', allDay: '全天', online: '17:00–19:00（上海时间）', 'am-sino': '美华', parkway: '百汇', 'ferguson-med': '线上咨询', fergusonMedQrAlt: 'Ferguson Medical 微信二维码', onlineBookingHelp: '微信扫码，添加 Ferguson Medical。', onlineBookingNote: '团队将协助您安排咨询。咨询费用为人民币500–800元，视咨询复杂程度而定。' },
+    fr: { afternoon: 'Après-midi', allDay: 'Journée', online: '17 h–19 h, heure de Shanghai', 'ferguson-med': 'Consultation en ligne', fergusonMedQrAlt: 'Code QR WeChat de Ferguson Medical', onlineBookingHelp: 'Scannez pour ajouter Ferguson Medical sur WeChat.', onlineBookingNote: 'Notre équipe vous aidera à organiser votre consultation. Frais de consultation : 500–800 RMB, selon la complexité.' }, de: { afternoon: 'Nachmittag', allDay: 'Ganztägig', online: '17:00–19:00 Uhr (Shanghai)', 'ferguson-med': 'Online-Sprechstunde', fergusonMedQrAlt: 'Ferguson-Med-WeChat-QR-Code', onlineBookingHelp: 'Scannen Sie, um Ferguson Medical auf WeChat hinzuzufügen.', onlineBookingNote: 'Unser Team hilft Ihnen bei der Vereinbarung Ihrer Sprechstunde. Beratungsgebühr: 500–800 RMB, je nach Komplexität.' },
+    es: { afternoon: 'Por la tarde', allDay: 'Todo el día', online: '17:00–19:00 (hora de Shanghái)', 'ferguson-med': 'Consulta en línea', fergusonMedQrAlt: 'Código QR de WeChat de Ferguson Medical', onlineBookingHelp: 'Escanea para añadir Ferguson Medical en WeChat.', onlineBookingNote: 'Nuestro equipo te ayudará a organizar tu consulta. Tarifa de consulta: 500–800 RMB, según la complejidad.' }
   };
   window.FergusonLanguages.init({
     translations,

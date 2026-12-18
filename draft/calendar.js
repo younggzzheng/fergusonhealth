@@ -13,9 +13,15 @@
     5: { clinic: 'parkway', time: '13:00–19:00' },
     6: { clinic: 'am-sino', time: 'allDay' }
   };
+  const onlineConsultationPeriod = { start: '2027-01-01', end: '2027-01-31' };
+  const onlineConsultationSession = { clinic: 'ferguson-med', time: 'online' };
   function sessionFor(date) {
+    const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+    if (date >= onlineConsultationPeriod.start && date <= onlineConsultationPeriod.end && weekday >= 1 && weekday <= 5) {
+      return onlineConsultationSession;
+    }
     if (!workingPeriods.some(period => date >= period.start && (!period.end || date <= period.end))) return null;
-    return weeklySessions[new Date(`${date}T12:00:00Z`).getUTCDay()] || null;
+    return weeklySessions[weekday] || null;
   }
   function daysInMonth(year, month) {
     return Array.from({ length: new Date(Date.UTC(year, month + 1, 0)).getUTCDate() }, (_, index) => {
@@ -68,20 +74,44 @@
       let labels;
       let selectedDate;
       let returnFocus;
+      let clinicBookingCopy;
       const locale = () => document.documentElement.lang;
       const dateLabel = date => new Intl.DateTimeFormat(locale(), {
         timeZone: 'Asia/Shanghai', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
       }).format(new Date(`${date}T04:00:00Z`));
-      const clinicName = clinic => clinics[clinic].querySelector('.clinic-name').textContent.replace(/^\d+\.\s*/, '');
+      const clinicName = clinic => clinic === 'ferguson-med'
+        ? (labels['ferguson-med'] || 'Online consultation')
+        : clinics[clinic].querySelector('.clinic-name').textContent.replace(/^\d+\.\s*/, '');
       const timeLabel = session => labels[session.time] || session.time;
+
+      function restoreClinicBookingCopy() {
+        if (!clinicBookingCopy) return;
+        document.getElementById('booking-help').textContent = clinicBookingCopy.help;
+        document.getElementById('booking-note').textContent = clinicBookingCopy.note;
+        clinicBookingCopy = undefined;
+      }
 
       function updateBooking() {
         const session = sessionFor(selectedDate);
-        const source = clinics[session.clinic].querySelector('.appointment-qr-frame img');
-        const image = source.cloneNode();
+        const image = session.clinic === 'ferguson-med'
+          ? Object.assign(document.createElement('img'), {
+            src: 'assets/ferguson-med-appointment-qr.jpg',
+            alt: labels.fergusonMedQrAlt || 'Ferguson Med booking QR code',
+            width: 472,
+            height: 472
+          })
+          : clinics[session.clinic].querySelector('.appointment-qr-frame img').cloneNode();
         image.removeAttribute('loading');
         document.getElementById('booking-clinic').textContent = clinicName(session.clinic);
         document.getElementById('booking-date').textContent = `${dateLabel(selectedDate)} · ${timeLabel(session)}`;
+        if (session.clinic === 'ferguson-med') {
+          if (!clinicBookingCopy) clinicBookingCopy = {
+            help: document.getElementById('booking-help').textContent,
+            note: document.getElementById('booking-note').textContent
+          };
+          document.getElementById('booking-help').textContent = labels.onlineBookingHelp;
+          document.getElementById('booking-note').textContent = labels.onlineBookingNote;
+        } else restoreClinicBookingCopy();
         dialog.querySelector('.booking-code').replaceChildren(image);
       }
       function openBooking(date, button) {
@@ -116,7 +146,7 @@
             button.setAttribute('aria-label', `${dateLabel(date)} · ${clinicName(session.clinic)} · ${timeLabel(session)}`);
             const clinic = document.createElement('span');
             clinic.className = 'calendar-clinic';
-            const name = labels[session.clinic] || (session.clinic === 'am-sino' ? 'Am-Sino' : 'Parkway');
+            const name = labels[session.clinic] || (session.clinic === 'am-sino' ? 'Am-Sino' : session.clinic === 'parkway' ? 'Parkway' : 'Online');
             // Keep the complete clinic name, but allow a readable two-line
             // label on narrow screens instead of shrinking it to 8–9px.
             if (name === 'Am-Sino') clinic.append('Am-', document.createElement('wbr'), 'Sino');
@@ -149,13 +179,19 @@
       }
       dialog.addEventListener('close', () => {
         dialog.querySelector('.booking-code').replaceChildren();
+        restoreClinicBookingCopy();
         returnFocus?.focus();
       });
       return {
         update(copy) {
           labels = copy;
           render();
-          if (dialog.open) updateBooking();
+          if (dialog.open) {
+            // The page copy was just translated; preserve that fresh clinic
+            // wording before reapplying the online-consultation explanation.
+            clinicBookingCopy = undefined;
+            updateBooking();
+          }
         }
       };
     }
