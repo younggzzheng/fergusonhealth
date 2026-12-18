@@ -361,35 +361,36 @@ test('WeChat article topics preserve the supplied language, links and collapsed 
   await expect(page.locator('video source')).toHaveAttribute('src', /\/assets\/mood-swings\.mp4$/);
 });
 
-test('the event is clearly labelled as a health talk in every language', async ({ page }) => {
+test('the expired Growing Pains event is absent', async ({ page }) => {
   await page.goto('/');
   await waitForRenderedPage(page);
-  const event = page.getByRole('article', { name: 'Growing Pains', exact: true });
-  for (const [code, label] of [
-    ['en', 'Health talk'], ['zh', '健康讲座'], ['fr', 'Conférence santé'],
-    ['de', 'Gesundheitsvortrag'], ['es', 'Charla de salud'],
-  ]) {
-    await page.locator(`[data-language="${code}"]`).click();
-    const badge = event.locator('.event-heading .event-type');
-    await expect(badge).toBeVisible();
-    await expect(badge).toHaveText(label);
-    await expect(badge).toHaveCSS('border-color', 'rgb(225, 137, 0)');
-    await expect(badge).toHaveCSS('background-color', 'rgb(237, 242, 248)');
-    await expect(event.getByRole('heading', { name: 'Growing Pains', exact: true })).toHaveCount(1);
-    await expect(event.locator('time')).toHaveAttribute('datetime', '2026-10-24T14:00:00+08:00');
-    await expect(event.locator('a')).toHaveAttribute('href', 'https://www.theplushealth.org/#events');
-    expect((await badge.boundingBox()).height).toBeGreaterThanOrEqual(30);
-    await assertNoOverflow(page);
-  }
+  await expect(page.getByRole('heading', { name: 'Growing Pains', exact: true })).toHaveCount(0);
+  await expect(page.locator('.event-heading')).toHaveCount(0);
 });
 
-test('both Ferguson Plus external actions use matching unfilled gold circles', async ({ page }) => {
+test('the cancer screening reference is available only in Chinese', async ({ page }) => {
+  await page.goto('/');
+  await waitForRenderedPage(page);
+  const guide = page.locator('.cancer-screening-guide-zh');
+  await expect(guide).toBeHidden();
+  await page.locator('[data-language="zh"]').click();
+  await page.locator('.care-item').filter({ hasText: '女性长期健康' }).locator('summary').click();
+  await expect(guide).toBeVisible();
+  await expect(guide).toContainText('中国女性癌症负担前五位');
+  await expect(guide.locator('table')).toHaveCount(2);
+  await expect(guide.getByRole('link', { name: '国家癌症中心中国 2022 年癌症数据' })).toHaveAttribute('target', '_blank');
+  await assertNoOverflow(page);
+  await page.locator('[data-language="en"]').click();
+  await expect(guide).toBeHidden();
+});
+
+test('the Ferguson Plus external action uses an unfilled gold circle', async ({ page }) => {
   await page.goto('/');
   await waitForRenderedPage(page);
   const links = page.locator('.external-circle-link');
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(1);
   expect(await links.evaluateAll(elements => elements.map(element => element.getAttribute('href')))).toEqual([
-    'https://www.theplushealth.org/', 'https://www.theplushealth.org/#events',
+    'https://www.theplushealth.org/',
   ]);
   for (const code of ['en', 'zh', 'fr', 'de', 'es']) {
     await page.locator(`[data-language="${code}"]`).click();
@@ -426,8 +427,7 @@ test('community and education efforts link to bilingual insights and a local vid
   await expect(page.locator('[data-i18n="effortMDTBody"]')).toContainText('multidisciplinary team (MDT) discussions');
   await expect(page.locator('[data-i18n="effortCMEBody"]')).toContainText('continuing medical education (CME) discussions');
   await expect(page.locator('.resource-list a')).toHaveCount(5);
-  await expect(page.locator('.event-date time')).toHaveAttribute('datetime', '2026-10-24T14:00:00+08:00');
-  await expect(page.locator('[data-i18n="eventLink"]').locator('..')).toHaveAttribute('href', 'https://www.theplushealth.org/#events');
+  await expect(page.locator('.event-date')).toHaveCount(0);
   await page.locator('[data-wechat-category="articles"] summary').click();
   await page.locator('[data-i18n="insightBone"]').click();
   await expect(page.locator('#bone-title')).toHaveText('Silent bone loss after menopause');
@@ -841,10 +841,7 @@ test('section closing lines stay understated and news precedes articles', async 
     await expect(closing).toHaveCSS('font-size', '12px');
   }
   const cards = page.locator('.community-grid > .community-card');
-  expect(await cards.evaluateAll(elements => elements.map(element => element.getAttribute('aria-labelledby')))).toEqual(['event-title', 'insights-title']);
-  const arrangement = await cards.evaluateAll(elements => elements.map(element => element.getBoundingClientRect().toJSON()));
-  if (isMobile) expect(arrangement[1].top).toBeGreaterThan(arrangement[0].bottom);
-  else expect(arrangement[1].left).toBeGreaterThan(arrangement[0].right);
+  expect(await cards.evaluateAll(elements => elements.map(element => element.getAttribute('aria-labelledby')))).toEqual(['insights-title']);
   await expect(page.locator('#contact .brand-mark')).toHaveCount(0);
   await expect(page.locator('#care .care-aside, #care [data-i18n="careIntro"]')).toHaveCount(0);
   await expect(page.locator('#care .brand-mark')).toHaveCount(1);

@@ -141,3 +141,19 @@ html .hero .hero-team-heading .hero-who-title{margin:0;min-width:0}
   .calendar-days li,.calendar-session{min-height:80px}
   .calendar-clinic{font-size:var(--small-note-size);white-space:normal;line-height:1.25}
 }
+
+/* Chinese-only reference panel: public-health rankings stay separate from screening actions. */
+.cancer-screening-guide-zh{display:none}
+html[lang=zh-CN] .cancer-screening-guide-zh{display:block;border-top:1px solid var(--line);margin:20px 0 26px;padding-top:22px}
+.cancer-guide-kicker{margin:0 0 8px;color:#61718f;font-size:12px;letter-spacing:.08em}
+.cancer-screening-guide-zh h4{font-family:var(--sans);font-size:18px;font-weight:550;line-height:1.5;margin:0}
+.cancer-guide-intro,.cancer-guide-note,.cancer-guide-source{color:var(--body);font-size:13px;line-height:1.8;margin:12px 0 0}
+.cancer-guide-table-wrap{overflow-x:auto;margin-top:18px;border:1px solid #d9e0e9;border-radius:6px;background:#fff}
+.cancer-guide-table{width:100%;min-width:480px;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}
+.cancer-guide-table caption{caption-side:top;padding:12px 14px 8px;color:var(--ink);font-weight:550;text-align:left}
+.cancer-guide-table th,.cancer-guide-table td{border-top:1px solid #e2e7ee;padding:9px 14px;vertical-align:top}
+.cancer-guide-table thead th{background:#edf2f8;color:var(--ink);font-weight:550}
+.cancer-guide-table tbody th{width:112px;color:var(--ink);font-weight:550;white-space:nowrap}
+.cancer-burden-table td{width:50%}
+.cancer-guide-source{font-size:12px}.cancer-guide-source a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.cancer-screening-guide-zh{margin-top:18px;padding-top:19px}.cancer-guide-intro,.cancer-guide-note{font-size:13px}.cancer-guide-table{font-size:12px}.cancer-guide-table th,.cancer-guide-table td{padding:8px 10px}}
