@@ -94,13 +94,11 @@
       function updateBooking() {
         const session = sessionFor(selectedDate);
         const image = session.clinic === 'ferguson-med'
-          ? Object.assign(document.createElement('img'), {
-            src: 'assets/ferguson-med-appointment-qr.jpg',
-            alt: labels.fergusonMedQrAlt || 'Ferguson Med booking QR code',
-            width: 472,
-            height: 472
-          })
+          ? document.getElementById('ferguson-med-booking-qr-source').cloneNode()
           : clinics[session.clinic].querySelector('.appointment-qr-frame img').cloneNode();
+        image.removeAttribute('id');
+        image.removeAttribute('hidden');
+        if (session.clinic === 'ferguson-med') image.alt = labels.fergusonMedQrAlt || 'Ferguson Medical WeChat QR code';
         image.removeAttribute('loading');
         document.getElementById('booking-clinic').textContent = clinicName(session.clinic);
         document.getElementById('booking-date').textContent = `${dateLabel(selectedDate)} · ${timeLabel(session)}`;
