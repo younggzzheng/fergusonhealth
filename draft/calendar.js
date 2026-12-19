@@ -15,9 +15,9 @@
   };
   const onlineConsultationPeriod = { start: '2027-01-01', end: '2027-01-31' };
   const onlineConsultationSession = { clinic: 'ferguson-med', time: 'online' };
-  // China's 2027 Spring Festival public holiday: Lunar New Year's Eve through
-  // the eighth day of the first lunar month (February 5–13).
-  const springFestivalPeriod = { start: '2027-02-05', end: '2027-02-13' };
+  // China's statutory 2027 Spring Festival holidays: Lunar New Year's Eve
+  // through the third day of the first lunar month (February 5–8).
+  const springFestivalPeriod = { start: '2027-02-05', end: '2027-02-08' };
   function holidayFor(date) {
     return date >= springFestivalPeriod.start && date <= springFestivalPeriod.end ? 'springFestival' : null;
   }
