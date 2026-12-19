@@ -15,19 +15,34 @@
   };
   const onlineConsultationPeriod = { start: '2027-01-01', end: '2027-01-31' };
   const onlineConsultationSession = { clinic: 'ferguson-med', time: 'online' };
-  // China's statutory 2027 Spring Festival holidays: Lunar New Year's Eve
-  // through the third day of the first lunar month (February 5–8).
-  const springFestivalPeriod = { start: '2027-02-05', end: '2027-02-08' };
+  const februaryClinicSchedulePeriod = { start: '2027-02-01', end: '2027-02-28' };
+  // Mark the statutory public-holiday dates only; make-up rest days are not
+  // treated as holidays in the appointment calendar.
+  const statutoryHolidays = [
+    { start: '2027-01-01', end: '2027-01-01', key: 'newYearsDay' },
+    { start: '2027-02-05', end: '2027-02-08', key: 'springFestival' },
+    { start: '2027-04-03', end: '2027-04-03', key: 'qingmingFestival' },
+    { start: '2027-05-01', end: '2027-05-02', key: 'labourDay' },
+    { start: '2027-06-09', end: '2027-06-09', key: 'dragonBoatFestival' },
+    { start: '2027-09-15', end: '2027-09-15', key: 'midAutumnFestival' },
+    { start: '2027-10-01', end: '2027-10-03', key: 'nationalDay' }
+  ];
   function holidayFor(date) {
-    return date >= springFestivalPeriod.start && date <= springFestivalPeriod.end ? 'springFestival' : null;
+    return statutoryHolidays.find(holiday => date >= holiday.start && date <= holiday.end)?.key || null;
   }
   function sessionFor(date) {
     const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
     if (date >= onlineConsultationPeriod.start && date <= onlineConsultationPeriod.end && weekday >= 1 && weekday <= 5) {
       return onlineConsultationSession;
     }
-    if (!workingPeriods.some(period => date >= period.start && (!period.end || date <= period.end))) return null;
-    return weeklySessions[weekday] || null;
+    const isRegularClinicDay = workingPeriods.some(period => date >= period.start && (!period.end || date <= period.end))
+      || (date >= februaryClinicSchedulePeriod.start && date <= februaryClinicSchedulePeriod.end);
+    if (!isRegularClinicDay) return null;
+    const session = weeklySessions[weekday] || null;
+    // Keep the previously agreed weekly rhythm, except Am-Sino is closed for
+    // the statutory Spring Festival holidays.
+    if (session?.clinic === 'am-sino' && holidayFor(date)) return null;
+    return session;
   }
   function daysInMonth(year, month) {
     return Array.from({ length: new Date(Date.UTC(year, month + 1, 0)).getUTCDate() }, (_, index) => {
@@ -128,6 +143,7 @@
         heading.textContent = new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', year: 'numeric', month: 'long' })
           .format(new Date(Date.UTC(year, month, 1)));
         calendar.querySelector('.calendar-prev').disabled = `${year}-${String(month + 1).padStart(2, '0')}` === firstMonth;
+        calendar.querySelector('[data-calendar-online-note]').hidden = !(year === 2027 && month === 0);
         weekdays.replaceChildren(...Array.from({ length: 7 }, (_, index) => {
           const day = document.createElement('span');
           day.textContent = new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', weekday: 'short' })
@@ -146,8 +162,9 @@
             const button = document.createElement('button');
             button.type = 'button';
             button.className = `calendar-session ${session.clinic}`;
+            if (holiday) button.classList.add('calendar-holiday');
             button.dataset.clinic = session.clinic;
-            button.setAttribute('aria-label', `${dateLabel(date)} · ${clinicName(session.clinic)} · ${timeLabel(session)}`);
+            button.setAttribute('aria-label', `${dateLabel(date)} · ${holiday ? `${labels[holiday]} · ` : ''}${clinicName(session.clinic)} · ${timeLabel(session)}`);
             const clinic = document.createElement('span');
             clinic.className = 'calendar-clinic';
             const name = labels[session.clinic] || (session.clinic === 'am-sino' ? 'Am-Sino' : session.clinic === 'parkway' ? 'Parkway' : 'Online');
@@ -159,7 +176,12 @@
             const time = document.createElement('span');
             time.className = 'calendar-time';
             time.textContent = timeLabel(session);
-            button.append(number, clinic, time);
+            if (holiday) {
+              const holidayLabel = document.createElement('span');
+              holidayLabel.className = 'calendar-holiday-label';
+              holidayLabel.textContent = labels[holiday];
+              button.append(number, clinic, time, holidayLabel);
+            } else button.append(number, clinic, time);
             if (date === todayDate) button.setAttribute('aria-current', 'date');
             button.addEventListener('click', () => openBooking(date, button));
             cell.append(button);
