@@ -1175,7 +1175,7 @@ test('clinic phone numbers match address styling without a booking label in ever
 });
 
 test('clinic calendar date rules include both boundaries, the break and the confirmed year-end date', () => {
-  const { sessionFor, daysInMonth } = require('../draft/calendar.js');
+  const { sessionFor, holidayFor, daysInMonth } = require('../draft/calendar.js');
   expect(sessionFor('2026-10-03')).toBeNull();
   expect(sessionFor('2026-10-05')).toEqual({ clinic: 'am-sino', time: 'afternoon' });
   expect(sessionFor('2026-10-06')).toEqual({ clinic: 'parkway', time: '13:00–19:00' });
@@ -1200,6 +1200,14 @@ test('clinic calendar date rules include both boundaries, the break and the conf
     ['2026-12-15', 'parkway', '13:00–19:00'],
   ]);
   expect(daysInMonth(2026, 9).filter(day => day.session)).toHaveLength(12);
+  expect(daysInMonth(2027, 1).filter(day => day.holiday).map(day => day.date)).toEqual([
+    '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
+    '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13'
+  ]);
+  expect(holidayFor('2027-02-04')).toBeNull();
+  expect(holidayFor('2027-02-05')).toBe('springFestival');
+  expect(holidayFor('2027-02-13')).toBe('springFestival');
+  expect(holidayFor('2027-02-14')).toBeNull();
   expect(daysInMonth(2026, 10)).toHaveLength(30);
   expect(daysInMonth(2028, 1)).toHaveLength(29);
 });
@@ -1277,6 +1285,11 @@ test('collapsed calendar shows the right clinic QR, closes with Escape and retai
   await expect(dialog.locator('img')).toHaveAttribute('src', 'assets/ferguson-med-appointment-qr.jpg');
   await expect(dialog.locator('#booking-note')).toContainText('not a booking mini-program');
   await dialog.locator('.booking-close').click();
+  await page.getByRole('button', { name: 'Next month', exact: true }).click();
+  await expect(page.locator('#calendar-month')).toHaveText('February 2027');
+  await expect(calendar.locator('.calendar-holiday')).toHaveCount(9);
+  await expect(calendar.locator('[data-date="2027-02-05"]')).toContainText('Spring Festival');
+  await expect(calendar.locator('[data-date="2027-02-05"] button')).toHaveCount(0);
   await page.getByRole('button', { name: 'Previous month', exact: true }).click();
   await expect(page.locator('#calendar-month')).toHaveText('December 2026');
   await page.reload();

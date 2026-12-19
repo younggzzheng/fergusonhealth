@@ -15,6 +15,12 @@
   };
   const onlineConsultationPeriod = { start: '2027-01-01', end: '2027-01-31' };
   const onlineConsultationSession = { clinic: 'ferguson-med', time: 'online' };
+  // China's 2027 Spring Festival public holiday: Lunar New Year's Eve through
+  // the eighth day of the first lunar month (February 5–13).
+  const springFestivalPeriod = { start: '2027-02-05', end: '2027-02-13' };
+  function holidayFor(date) {
+    return date >= springFestivalPeriod.start && date <= springFestivalPeriod.end ? 'springFestival' : null;
+  }
   function sessionFor(date) {
     const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
     if (date >= onlineConsultationPeriod.start && date <= onlineConsultationPeriod.end && weekday >= 1 && weekday <= 5) {
@@ -27,11 +33,11 @@
     return Array.from({ length: new Date(Date.UTC(year, month + 1, 0)).getUTCDate() }, (_, index) => {
       const day = index + 1;
       const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      return { date, day, session: sessionFor(date) };
+      return { date, day, session: sessionFor(date), holiday: holidayFor(date) };
     });
   }
   // Pure date logic also runs in the regression tests, without a browser.
-  if (typeof module !== 'undefined' && module.exports) module.exports = { sessionFor, daysInMonth };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { sessionFor, holidayFor, daysInMonth };
   if (typeof document === 'undefined') return;
 
   window.FergusonCalendar = {
@@ -129,7 +135,7 @@
           return day;
         }));
         const monthDays = daysInMonth(year, month);
-        days.replaceChildren(...monthDays.map(({ date, day, session }, index) => {
+        days.replaceChildren(...monthDays.map(({ date, day, session, holiday }, index) => {
           const cell = document.createElement('li');
           cell.dataset.date = date;
           if (!index) cell.style.gridColumnStart = String((new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7 + 1);
@@ -158,10 +164,15 @@
             button.addEventListener('click', () => openBooking(date, button));
             cell.append(button);
           } else {
-            cell.className = 'calendar-off';
-            cell.setAttribute('aria-label', dateLabel(date));
+            cell.className = holiday ? 'calendar-off calendar-holiday' : 'calendar-off';
+            cell.setAttribute('aria-label', holiday ? `${dateLabel(date)} · ${labels[holiday]}` : dateLabel(date));
             if (date === todayDate) number.setAttribute('aria-current', 'date');
-            cell.append(number);
+            if (holiday) {
+              const label = document.createElement('span');
+              label.className = 'calendar-holiday-label';
+              label.textContent = labels[holiday];
+              cell.append(number, label);
+            } else cell.append(number);
           }
           return cell;
         }));
