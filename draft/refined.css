@@ -3,6 +3,7 @@
 :root{--copy-size:15px;--note-size:13px;--small-note-size:12px;--ui-logo-width:52px;--ui-logo-height:39px;--sticky-header-offset:112px}
 
 .site-header,.site-header .mobile-nav:not([hidden]){background:#edf2f8}
+#ferguson-med-booking-qr-source[hidden]{display:none!important}
 .site-header{position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(26,45,86,.1)}
 .desktop-nav .header-booking{color:var(--accent);font-weight:650}
 .desktop-nav .header-booking:after{background:currentColor;transform:scaleX(1)}
