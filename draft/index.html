@@ -20,12 +20,11 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
     <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
   </defs></svg>
-
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand-logo" href="#" aria-label="Ferguson Women's Health home" data-i18n-aria-label="brandHome"><img src="assets/ferguson-logo.png" alt="Ferguson Women's Health · 弗阁笙健康管理" width="2481" height="1792"></a>
       <nav class="desktop-nav" aria-label="Main navigation" data-i18n-aria-label="mainNavigation">
-        <a class="header-booking" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Booking</a><a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a>
+        <a class="header-booking" href="#locations" data-i18n="heroCalendarCta">Booking</a><a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a>
       </nav>
       <div class="header-actions">
         <div class="language-options" role="group" aria-label="Choose language" data-i18n-aria-label="languageChoice">
@@ -39,20 +38,24 @@
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav" type="button"><span></span><span></span></button>
       </div>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" data-i18n-aria-label="mobileNavigation" hidden><a class="header-booking" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Booking</a><a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" data-i18n-aria-label="mobileNavigation" hidden><a class="header-booking" href="#locations" data-i18n="heroCalendarCta">Booking</a><a href="#care" data-i18n="navCare">Areas of care</a><a href="#about" data-i18n="navAbout">Meet Dr. Ferguson</a><a href="#locations" data-i18n="navLocations">Find us</a><a href="#work" data-i18n="navWork">Our efforts</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
   </header>
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-panel">
         <div class="hero-copy">
-          <h1 class="practice-name" id="hero-title" data-i18n-html="heroTitle">Ferguson Women’s Health<br><em>in Shanghai.</em></h1>
+          <h1 class="practice-name" id="hero-title" data-i18n-html="heroTitle">Ferguson Women’s Health<br><em>in Shanghai</em></h1>
           <p class="hero-life" data-i18n="heroTagline">For every chapter of your life.</p>
-          <div class="hero-actions">
-            <a class="hero-action hero-action-primary" href="#appointment-calendar" data-calendar-link data-i18n="heroClinicCta">Clinic appointment</a>
-            <a class="hero-action" href="#appointment-calendar" data-calendar-link data-i18n="heroOnlineBookingCta">Online consultation</a>
+          <div class="hero-doctor">
+            <strong data-i18n="profileName">Dr. Michelle Lu-Ferguson</strong>
+            <span data-i18n="heroAvailability">American Board-Certified OB/GYN · FACOG</span>
           </div>
-          <p class="hero-availability" data-i18n="heroAvailability">American board-certified OB/GYN · Shanghai</p>
+          <div class="hero-actions">
+            <a class="hero-action hero-action-primary" href="#locations" data-i18n="heroClinicCta">Book a Consultation</a>
+            <a class="hero-action" href="#online-choice" data-i18n="heroOnlineBookingCta">Online consultation</a>
+          </div>
+          <a class="hero-meet" href="#about"><span data-i18n="navAbout">Meet Dr. Ferguson</span> <span aria-hidden="true">→</span></a>
         </div>
         <figure class="hero-visual"><img src="assets/hero-consultation.jpg" alt="Dr. Ferguson consulting with a patient" data-i18n-alt="heroConsultationAlt" width="1600" height="1066"></figure>
       </div>
@@ -72,7 +75,7 @@
             <li data-i18n="careCardiovascular">Cardiovascular and menopause-related risk assessment</li>
           </ul>
           <a class="care-service-link" href="menopause-midlife.html" data-i18n="careMenopausePage">Explore menopause care</a>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
         <details class="care-item care-item-featured">
           <summary><h3 data-i18n="carePreventiveTitle">Women’s Preventive Health</h3><span class="details-toggle" aria-hidden="true"></span></summary>
@@ -83,7 +86,7 @@
             <li data-i18n="careMetabolicThyroid">Lipid, glucose/diabetes and thyroid health</li>
             <li data-i18n="careChronic">Long-term health, chronic condition and lifestyle support</li>
           </ul>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
           <section class="cancer-screening-guide-zh" lang="zh-CN" aria-labelledby="cancer-screening-guide-title">
             <p class="cancer-guide-kicker">中国女性 · 一般风险人群</p>
             <h4 id="cancer-screening-guide-title">癌症筛查参考</h4>
@@ -125,7 +128,7 @@
             <li data-i18n="careGynecologicConditions">Uterine fibroids, ovarian cysts and endometriosis</li>
             <li data-i18n="careVaginitis">Vaginitis and vulvar skin conditions</li>
           </ul>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
         <details class="care-item">
           <summary><h3 data-i18n="careFertilityTitle">Reproductive &amp; Fertility Health</h3><span class="details-toggle" aria-hidden="true"></span></summary>
@@ -136,7 +139,7 @@
             <li data-i18n="careHighRiskPregnancy">High risk pregnancy consultation</li>
             <li data-i18n="careFertilityPreservation">Fertility preservation</li>
           </ul>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
         <details class="care-item">
           <summary><h3 data-i18n="careContraceptionTitle">Contraception &amp; Family Planning</h3><span class="details-toggle" aria-hidden="true"></span></summary>
@@ -145,7 +148,7 @@
             <li data-i18n="careImplant">Contraceptive implants</li>
             <li data-i18n="careContraceptiveMedication">Individualized contraceptive medication choices</li>
           </ul>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
         <details class="care-item">
           <summary><h3 data-i18n="careSexualTitle">Sexual &amp; Vulvovaginal Health</h3><span class="details-toggle" aria-hidden="true"></span></summary>
@@ -154,7 +157,7 @@
             <li data-i18n="careVulvarSkin">Vulvar skin conditions (including lichen sclerosus)</li>
             <li data-i18n="careGSM">Genitourinary syndrome of menopause (GSM)</li>
           </ul>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
         <details class="care-item">
           <summary><h3 data-i18n="careAdolescentTitle">Adolescent Health</h3><span class="details-toggle" aria-hidden="true"></span></summary>
@@ -163,7 +166,7 @@
             <li data-i18n="careAdolescentMenstrual">Adolescent menstrual concerns</li>
             <li data-i18n="careSexEducation">Sex education and contraceptive guidance</li>
           </ul>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
         <details class="care-item care-item-featured">
           <summary><h3 data-i18n="careSurgeryTitle">Minimally Invasive Procedures</h3><span class="details-toggle" aria-hidden="true"></span></summary>
@@ -173,7 +176,7 @@
             <li data-i18n="careMinimallyInvasive">Minimally invasive management of fibroids (myomas), endometrial polyps and ovarian cysts</li>
           </ul>
           <a class="care-service-link" href="minimally-invasive-procedures.html" data-i18n="careSurgeryPage">Explore procedures</a>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
         <details class="care-item">
           <summary><h3 data-i18n="carePelvicTitle">Pelvic Floor Health</h3><span class="details-toggle" aria-hidden="true"></span></summary>
@@ -182,11 +185,64 @@
             <li data-i18n="careIncontinence">Mild urinary incontinence</li>
             <li data-i18n="carePostpartumPelvic">Postpartum pelvic floor rehabilitation</li>
           </ul>
-          <a class="care-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="care-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </details>
       </div>
       </div>
       <p class="wrap section-closing" data-i18n="careClosing">Understanding your needs. Supporting every stage.</p>
+    </section>
+
+    <section id="locations" class="locations-section section-pad" aria-labelledby="locations-title">
+      <div class="wrap">
+        <h2 id="locations-title" data-i18n="bookTitle">Book an appointment with Dr. Ferguson</h2>
+        <div class="choices">
+            <article class="choice">
+              <h3 data-i18n="clinic1Name">Am-Sino Ding Xiang Clinic</h3>
+              <strong data-i18n="days0">Mon afternoon · Wed & Sat all day</strong>
+              <address data-i18n-html="clinic1Address">3rd Floor, Building 6,<br>800 Hua Shan Road</address><p class="practice-note" data-i18n="clinic1Entrance">(Entrance on Zhen Ning Road)</p>
+              <button class="scan-choice" type="button"><img width="132" height="132" src="assets/am-sino-appointment-qr.png" alt="Am-Sino Ding Xiang Clinic"><span data-i18n="bookWechat">Book via WeChat</span></button>
+              <a href="tel:+862131752500"><span data-i18n="callClinic">Call clinic</span> · +86 21 3175 2500</a>
+            </article>
+            <article class="choice">
+              <h3 data-i18n="clinic2Name">Parkway MediCentre Xintiandi</h3>
+              <strong data-i18n="days1">Tue & Fri · 13:00–19:00</strong>
+              <address data-i18n-html="clinic2Address">3F, Shanghai Plaza,<br>138 Middle Huaihai Road.</address>
+              <button class="scan-choice" type="button"><img width="132" height="132" src="assets/parkway-appointment-qr.png" alt="Parkway MediCentre Xintiandi"><span data-i18n="bookWechat">Book via WeChat</span></button>
+              <a href="tel:4008196622"><span data-i18n="callClinic">Call clinic</span> · 400 819 6622</a>
+            </article>
+            <article class="choice" id="online-choice">
+              <h3 data-i18n="heroOnlineBookingCta">Online consultation</h3>
+              <strong data-i18n="days2">By appointment</strong>
+              <p data-i18n="arrange">Discuss symptoms, treatment options or a second opinion.</p>
+              <button class="scan-choice" type="button"><img width="132" height="132" src="assets/ferguson-med-appointment-qr.jpg" alt="Online consultation"><span class="wechat-label">Ferguson Medical · WeChat</span><span data-i18n="teamWechat">Contact our team</span></button>
+            </article>
+        </div>
+      </div>
+      <div class="wrap">
+        <details class="appointment-calendar" id="appointment-calendar">
+          <summary><span class="calendar-summary-action"><span class="calendar-action-copy"><span class="calendar-action-open" data-i18n="showSchedule">View appointment calendar →</span><span class="calendar-action-close" data-i18n="calendarCloseAction">Hide calendar</span></span></span></summary>
+          <div class="calendar-content">
+            <p class="calendar-intro" data-i18n="calendarIntro">Choose a clinic session to view its WeChat booking code. All times are Shanghai time.</p>
+            <div class="calendar-hours">
+              <p><span class="clinic-dot am-sino" aria-hidden="true"></span><span data-i18n="calendarAmSinoHours">Am-Sino · Monday afternoons, Wednesdays &amp; Saturdays all day</span></p>
+              <p><span class="clinic-dot parkway" aria-hidden="true"></span><span data-i18n="calendarParkwayHours">Parkway · Tuesdays &amp; Fridays, 13:00–19:00</span></p>
+              <p data-calendar-online-note><span class="clinic-dot ferguson-med" aria-hidden="true"></span><span data-i18n="calendarOnlineHours">Online consultation · January weekdays, 17:00–19:00 Shanghai time</span></p>
+              <p class="flex-online" hidden><span class="clinic-dot ferguson-med" aria-hidden="true"></span><span data-i18n="flexOnline">Online consultations by appointment</span><button type="button" aria-haspopup="dialog"><span data-i18n="teamWechat">Contact our team</span> →</button></p>
+            </div>
+            <div class="calendar-toolbar">
+              <button type="button" class="calendar-prev" aria-label="Previous month" data-i18n-aria-label="calendarPrevious"><span aria-hidden="true">←</span></button>
+              <h3 id="calendar-month" aria-live="polite" aria-atomic="true"></h3>
+              <button type="button" class="calendar-next" aria-label="Next month" data-i18n-aria-label="calendarNext"><span aria-hidden="true">→</span></button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true"></div>
+            <ol class="calendar-days" aria-labelledby="calendar-month"></ol>
+            <p class="calendar-empty" data-i18n="calendarEmpty" hidden>No clinic sessions are scheduled this month.</p>
+            <noscript><p>For appointments, use the clinic booking codes above. The interactive calendar requires JavaScript.</p></noscript>
+          </div>
+        </details>
+        <p id="contact" class="booking-help"><span data-i18n="helpBook">Need help booking?</span> <a href="mailto:info@fergusonhealth.com">info@fergusonhealth.com ↗</a></p>
+        <p class="guide" data-i18n="guide">Schedules may change. Please confirm availability with the clinic.</p>
+      </div>
     </section>
 
     <section id="about" class="about-section section-pad" aria-labelledby="about-title">
@@ -228,48 +284,10 @@
               <p data-i18n="profileApproach">Known for her rigorous clinical standards, international training, and thoughtful communication style, she is highly regarded among both local and expatriate communities.</p>
             </div>
           </details>
-          <a class="profile-book-link" href="#appointment-calendar" data-calendar-link data-i18n="heroCalendarCta">Book a consultation</a>
+          <a class="profile-book-link" href="#locations" data-i18n="heroCalendarCta">Book a consultation</a>
         </div>
       </div>
       <p class="wrap section-closing" data-i18n="aboutClosing">Experience that listens. Care that feels personal.</p>
-    </section>
-
-    <section id="locations" class="locations-section" aria-labelledby="locations-title">
-      <div class="locations-overview section-pad">
-        <div class="wrap">
-        <div class="section-topline"><div><p class="eyebrow section-label"><span class="brand-mark section-label-mark" aria-hidden="true"></span><span data-i18n="locationsEyebrow">Find us</span></p><h2 id="locations-title" data-i18n="locationsTitle">Where to find us</h2></div></div>
-        <p class="locations-intro" data-i18n="locationsIntro">Scan a clinic code in WeChat to book, or check Dr. Ferguson’s appointment calendar below.</p>
-        <p id="contact" class="locations-email"><span data-i18n="contactLabel">General enquiries:</span><a href="mailto:info@fergusonhealth.com">info@fergusonhealth.com</a></p>
-        <div class="practice-locations" aria-labelledby="locations-title">
-          <article class="practice"><div class="practice-details"><h3 class="clinic-name" data-i18n="clinic1Name">1. Am-Sino Ding Xiang Clinic</h3><address data-i18n-html="clinic1Address">3rd Floor, Building 6,<br>800 Hua Shan Road</address><p class="practice-note" data-i18n="clinic1Entrance">(Entrance on Zhen Ning Road)</p><p class="practice-city" data-i18n="clinicCity">Shanghai, China</p><p class="practice-phone"><a href="tel:+862131752500">（021）3175-2500</a></p></div><figure class="appointment-code"><div class="appointment-qr-frame"><img src="assets/am-sino-appointment-qr.png" alt="Am-Sino appointment QR code" data-i18n-alt="clinic1QrAlt" width="460" height="460" loading="lazy"></div><figcaption data-i18n="clinic1Appointment">Scan with WeChat to book</figcaption></figure></article>
-          <article class="practice"><div class="practice-details"><h3 class="clinic-name" data-i18n="clinic2Name">2. Parkway MediCentre Xintiandi</h3><address data-i18n-html="clinic2Address">3F, Shanghai Plaza,<br>138 Middle Huaihai Road.</address><p class="practice-city" data-i18n="clinicCity">Shanghai, China</p><p class="practice-phone"><a href="tel:4008196622">400-819-6622</a></p></div><figure class="appointment-code"><div class="appointment-qr-frame"><img src="assets/parkway-appointment-qr.png" alt="Parkway appointment QR code" data-i18n-alt="clinic2QrAlt" width="460" height="460" loading="lazy"></div><figcaption data-i18n="clinic2Appointment">Scan with WeChat to book</figcaption></figure></article>
-        </div>
-        </div>
-      </div>
-      <div class="wrap">
-        <details class="appointment-calendar" id="appointment-calendar">
-          <summary><span data-i18n="calendarTitle">Appointment calendar for Dr. Ferguson</span><span class="calendar-summary-action" aria-hidden="true"><span class="calendar-action-copy"><span class="calendar-action-open" data-i18n="calendarOpen">View calendar</span><span class="calendar-action-close" data-i18n="calendarCloseAction">Hide calendar</span></span></span></summary>
-          <div class="calendar-content">
-            <p class="calendar-intro" data-i18n="calendarIntro">Choose a clinic session to view its WeChat booking code. All times are Shanghai time.</p>
-            <div class="calendar-hours">
-              <p><span class="clinic-dot am-sino" aria-hidden="true"></span><span data-i18n="calendarAmSinoHours">Am-Sino · Monday afternoons, Wednesdays &amp; Saturdays all day</span></p>
-              <p><span class="clinic-dot parkway" aria-hidden="true"></span><span data-i18n="calendarParkwayHours">Parkway · Tuesdays &amp; Fridays, 13:00–19:00</span></p>
-              <p data-calendar-online-note><span class="clinic-dot ferguson-med" aria-hidden="true"></span><span data-i18n="calendarOnlineHours">Online consultation · January weekdays, 17:00–19:00 Shanghai time</span></p>
-            </div>
-            <div class="calendar-toolbar">
-              <button type="button" class="calendar-prev" aria-label="Previous month" data-i18n-aria-label="calendarPrevious"><span aria-hidden="true">←</span></button>
-              <h3 id="calendar-month" aria-live="polite" aria-atomic="true"></h3>
-              <button type="button" class="calendar-next" aria-label="Next month" data-i18n-aria-label="calendarNext"><span aria-hidden="true">→</span></button>
-            </div>
-            <div class="calendar-weekdays" aria-hidden="true"></div>
-            <ol class="calendar-days" aria-labelledby="calendar-month"></ol>
-            <p class="calendar-empty" data-i18n="calendarEmpty" hidden>No clinic sessions are scheduled this month.</p>
-            <p class="calendar-note" data-i18n="calendarNote">Clinic sessions are a guide, not available appointment slots. Please confirm dates and availability in the clinic’s mini-program.</p>
-            <noscript><p>For appointments, use the clinic booking codes above. The interactive calendar requires JavaScript.</p></noscript>
-          </div>
-        </details>
-      </div>
-      <p class="wrap section-closing" data-i18n="locationsClosing">Making time for your health.</p>
     </section>
 
     <section id="work" class="work-section section-pad" aria-labelledby="work-title">
@@ -377,13 +395,18 @@
     </section>
   </main>
   <dialog class="booking-dialog" aria-labelledby="booking-clinic" aria-describedby="booking-date booking-help booking-note">
-    <form method="dialog"><button type="submit" class="booking-close" data-i18n="calendarClose" autofocus>Close</button></form>
+    <form method="dialog"><button type="submit" class="booking-close" data-i18n-aria-label="calendarClose" aria-label="Close" autofocus>×</button></form>
     <h3 id="booking-clinic"></h3>
     <p id="booking-date"></p>
+    <div id="booking-detail"></div>
     <figure class="booking-code"></figure>
-    <p id="booking-help" data-i18n="calendarBookingHelp">Scan with WeChat, or save this code and open it in WeChat to book.</p>
-    <p id="booking-note" data-i18n="calendarBookingNote">This is the clinic’s booking mini-program. Select Dr. Lu-Ferguson and confirm your appointment date there.</p>
-    <img id="ferguson-med-booking-qr-source" src="assets/ferguson-med-appointment-qr.jpg" alt="" width="1280" height="1280" hidden>
+    <p id="booking-help"></p>
+    <div class="booking-actions">
+      <a id="booking-contact"></a>
+      <a download data-i18n="saveCode">Save QR code</a>
+    </div>
+    <p id="booking-note"></p>
+    <a id="booking-support" href="mailto:info@fergusonhealth.com"></a>
   </dialog>
   <footer class="site-footer"><div class="wrap footer-main"><a class="brand-logo" href="#" aria-label="Back to top"><img src="assets/ferguson-logo.png" alt="Ferguson Women's Health · 弗阁笙健康管理" width="2481" height="1792"></a><p data-i18n="footerMessage" lang="en">Because We Care</p><a href="#main" class="back-top"><span data-i18n="backTop">Back to top</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="wrap footer-bottom"><span>© <span id="year">2026</span> Ferguson Women's Health</span></div></footer>
 </body>

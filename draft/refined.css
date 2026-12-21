@@ -1,7 +1,71 @@
 /* Approved homepage refinement and shared reading scale, October 2026.
    Headings retain their hierarchy; normal copy/actions share one size. */
 :root{--copy-size:15px;--note-size:13px;--small-note-size:12px;--ui-logo-width:52px;--ui-logo-height:39px;--sticky-header-offset:112px}
-
+.booking-dialog[open]{margin:auto;padding:28px 22px 21px;text-align:center;border-radius:20px;width:min(430px,94vw);max-height:94dvh}
+.booking-dialog form{position:absolute;right:6px;top:6px}
+.booking-dialog .booking-close{width:44px;height:44px;padding:0;font:26px/1 var(--sans);text-decoration:none;border-radius:50%}
+.booking-dialog .booking-close:focus-visible{outline:2px solid #966719;outline-offset:-5px}
+body:has(.appointment-calendar[data-pointer-focus]) .booking-close:focus{outline:none}
+#booking-clinic{font:600 27px/1.1 var(--serif);margin:0 19px;text-wrap:balance}
+#booking-date,#booking-help{font:600 15px/1.4 var(--sans);color:var(--ink);margin-top:12px;text-wrap:balance}
+#booking-date span{display:block;color:#855b19;font-size:14px}
+#booking-detail{margin-top:10px}
+#booking-detail address,#booking-detail p,#booking-note{font:14px/1.45 var(--sans);color:#53647b;margin:0}
+html[lang=en] .hero h1.practice-name{--brand-scale:.95}
+html[lang=en] .hero h1.practice-name br{display:none}
+html[lang=en] .hero h1.practice-name em{display:block;font-size:70%;letter-spacing:-.02em;line-height:1.05}
+.booking-dialog .booking-code{width:min(208px,32dvh);margin:15px auto 0;padding:7px}
+#booking-help{font:400 14px/1.45 var(--sans);color:#52647b}
+.booking-actions{display:grid;justify-items:center;margin:15px 0 4px}
+#booking-contact{display:grid;place-items:center;width:100%;max-width:300px;background:#233955;color:white;border-radius:11px;font:600 15px/1.35 var(--sans);padding:10px;min-height:46px;text-decoration:none}
+#booking-contact[href^="tel:"]{width:auto;min-width:144px;padding-inline:26px}
+#booking-contact:hover{background:#304d73}
+.booking-actions [download]{padding:11px 14px;font:500 14px/1.5 var(--sans);color:#304d73;text-decoration:underline;text-underline-offset:4px}
+#booking-support{font:500 13px/1.6 var(--sans);color:#805619;text-underline-offset:3px}
+#locations-title{font:500 clamp(34px,4vw,58px)/1.1 var(--serif)}
+.guide,.booking-help,.choice{font:16px/1.55 var(--sans);color:#52647b}
+.guide{margin:16px 0 30px}
+.choices{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.choice{display:flex;align-items:center;text-align:center;flex-direction:column;background:#fff;border:1px solid #dce1e7;border-radius:18px;padding:28px 14px 22px;scroll-margin-top:130px}
+.choice:last-child{background:#edf4fa}
+.choice h3{font:600 28px/1.1 var(--serif);color:#1a3159}
+.choice strong{font-size:15px;margin:16px 0 10px;color:#203959}
+.choice address{font-style:normal}
+.choice p{margin:0;font:inherit}
+.choice .practice-note,.wechat-label{font-size:14px}
+.scan-choice{display:grid;justify-items:center;gap:6px;margin:auto 0 14px;padding:22px 0 0;background:none;border:0;font:500 14px var(--sans);color:#86590f;cursor:zoom-in}
+.scan-choice img{width:136px;height:136px;padding:6px;background:white}
+.choice a,.booking-help a{color:#1c385f;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.booking-help{margin:24px 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#locations .booking-help{margin:18px 0 4px}
+#locations .guide{margin:0;color:#596a7e;font-size:14px}
+#locations .calendar-summary-action{font-size:16px;letter-spacing:0;color:#855912}
+#locations summary:focus-visible{outline:2px solid #855912}
+#locations .scan-choice span{font-weight:600;font-size:16px}
+#locations .choice strong{font-size:14px}
+#locations .choice a,#locations .scan-choice .wechat-label{font-size:14px;line-height:22px}
+#locations .scan-choice .wechat-label{color:#52647b;font-weight:400}
+@media(min-width:901px){
+  #online-choice .scan-choice{margin-bottom:0}
+  #online-choice [data-i18n=teamWechat]{margin-top:6px;line-height:22px}
+}
+#locations .calendar-hours [hidden]{display:none}
+@media(max-width:900px){
+  #locations{padding-block:36px}
+  .choices{grid-template-columns:1fr;gap:10px;margin-top:18px}
+  #locations .choice{position:relative;align-items:start;text-align:left;padding:15px 36px 15px 16px;border-radius:14px}
+  #locations .choice h3{font-size:23px;line-height:1.12}
+  #locations .choice strong{font:500 13px/1.45 var(--sans);color:#52647b;margin:5px 0 0}
+  #locations .choice :is(address,.practice-note,a,.wechat-label,.scan-choice img){display:none}
+  #locations .choice p[data-i18n=arrange]{font-size:13px;margin-top:4px;line-height:1.4}
+  #locations .choice .scan-choice{margin:6px 0 0;padding:0;cursor:pointer}
+  #locations .scan-choice span{font-size:13px}
+  #locations .scan-choice::after{content:"→";position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-size:20px}
+  #locations .appointment-calendar{margin-top:0}
+  #locations summary{padding-block:16px}
+  #locations .booking-help{font-size:14px;gap:2px 8px}
+  #locations .guide{font-size:13px}
+}
 .site-header,.site-header .mobile-nav:not([hidden]){background:#edf2f8}
 #ferguson-med-booking-qr-source[hidden]{display:none!important}
 .site-header{position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(26,45,86,.1)}
@@ -48,13 +112,15 @@ html .hero .hero-team-heading .hero-who-title{margin:0;min-width:0}
 .hero .purpose-item p{font-size:var(--copy-size);line-height:1.85}
 .hero .hero-bottom{margin-top:52px;padding:24px 0;font-size:var(--small-note-size);letter-spacing:.45px}
 .care-section{padding-top:76px}
-
+#locations .calendar-hours .flex-online{grid-column:1/-1;flex-wrap:wrap;align-items:center;gap:0 9px;padding:10px 15px;background:#eaf3f4;border-radius:10px}
+.flex-online span[data-i18n]{flex:1 1 180px}
+.flex-online button{font:600 14px var(--sans);color:#1e395b;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 0;background:none;border:0;margin-left:auto}
 /* 2027 homepage hero: one confident message, real consultation imagery and two clear ways to enquire. */
 .hero{display:block;padding-top:38px}
 .hero-panel{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);gap:42px;align-items:center;padding:40px 0 26px}
 .hero .hero-copy{display:block;padding:0;max-width:720px}
 .hero .hero-brand{display:none}
-html .hero h1.practice-name{margin:0;max-width:700px;font-family:var(--serif);font-style:normal;font-size:clamp(47px,4.7vw,70px);font-weight:400;letter-spacing:-1.4px;line-height:1.06;color:#263d5d}
+html .hero h1.practice-name{margin:0;max-width:700px;font-family:var(--serif);font-style:normal;font-size:calc(clamp(47px,4.7vw,70px) * var(--brand-scale,1));font-weight:400;letter-spacing:-1.4px;line-height:1.06;color:#263d5d}
 html .hero h1.practice-name em{font-style:italic;color:inherit}
 .hero .hero-life{margin:21px 0 0;max-width:none;font-family:var(--sans);font-size:27px;line-height:1.3;letter-spacing:0;color:#61718f}
 html[lang=en] .hero .hero-life{font-style:italic}
@@ -64,7 +130,11 @@ html[lang=en] .hero .hero-life{font-style:italic}
 .hero-action:hover{background:#263d5d;color:#fff}
 .hero-action-primary{background:#263d5d;color:#fff}
 .hero-action-primary:hover{background:#1a2d56}
-.hero-availability{margin:25px 0 0;padding-top:20px;border-top:1px solid #d7d5ce;color:#596d86;font-size:14px;text-align:left}
+.hero-doctor{display:grid;gap:4px;margin-top:24px;color:#596d86;font:15px/1.45 var(--sans)}
+.hero-doctor strong{color:#192f57;font-size:19px;font-weight:600}
+.hero-meet{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:7px 0;color:#213957;font:500 15px/1.5 var(--sans)}
+.hero-meet span:last-child{color:#a46b12}
+.hero-meet:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
 .hero-visual{align-self:stretch;min-height:320px;overflow:hidden;border-radius:26px;background:#e4e8ee}
 .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:78% center}
 
@@ -140,7 +210,7 @@ html[lang=en] .hero .hero-life{font-style:italic}
 @media(max-width:1150px){
   .hero{column-gap:48px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
   .hero .hero-team{padding-left:28px}
-  html .hero h1.practice-name{font-size:58px}
+  html .hero h1.practice-name{font-size:calc(58px * var(--brand-scale,1))}
 }
 @media(max-width:1000px){
   .about-grid .section-heading{max-width:none;margin-inline:0}
@@ -157,12 +227,11 @@ html[lang=en] .hero .hero-life{font-style:italic}
 }
 @media(min-width:701px) and (max-width:900px){
   .hero-panel{grid-template-columns:minmax(0,1.15fr) minmax(235px,.85fr);gap:25px;padding:32px 0 24px}
-  html .hero h1.practice-name{font-size:clamp(40px,5.9vw,52px);letter-spacing:-1.5px}
+  html .hero h1.practice-name{font-size:calc(clamp(40px,5.9vw,52px) * var(--brand-scale,1));letter-spacing:-1.5px}
   .hero .hero-life{font-size:22px}
   .hero .hero-positioning{font-size:14px;line-height:1.6}
   .hero-actions{gap:10px}
   .hero-action{min-height:48px;padding-inline:12px;font-size:14px}
-  .hero-availability{font-size:12px}
   .hero-visual{min-height:330px;max-width:none}
 }
 @media(max-width:700px){
@@ -172,12 +241,12 @@ html[lang=en] .hero .hero-life{font-style:italic}
   .hero{padding-top:36px;row-gap:30px}
   .hero-panel{gap:25px;padding:27px 20px 22px;border-radius:23px}
   .hero .hero-brand{margin-bottom:17px;font-size:27px}
-  html .hero h1.practice-name{font-size:clamp(43px,11.5vw,54px);letter-spacing:-1.4px;line-height:1.12}
+  html .hero h1.practice-name{font-size:calc(clamp(43px,11.5vw,54px) * var(--brand-scale,1));letter-spacing:-1.4px;line-height:1.12}
   .hero .hero-life{margin-top:17px;font-size:22px;line-height:1.3;letter-spacing:0}
   .hero .hero-positioning{margin-top:19px;font-size:15px;line-height:1.65}
   .hero-actions{flex-direction:column;gap:10px;margin-top:23px}
   .hero-action{min-height:50px;border-radius:14px;font-size:15px}
-  .hero-availability{margin-top:21px;padding-top:17px;font-size:13px}
+  .hero-doctor{font-size:14px}
   .hero-visual{min-height:245px;border-radius:20px}
   .hero .hero-team{padding-top:23px}
   .hero .hero-team-heading{gap:12px}

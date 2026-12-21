@@ -82,7 +82,7 @@
         if (window.location.hash === '#appointment-calendar') revealCalendar();
       });
       if (window.location.hash === '#appointment-calendar') revealCalendar();
-      const practice = [...document.querySelectorAll('.practice')];
+      const practice = [...document.querySelectorAll('#locations .choice')];
       const clinics = { 'am-sino': practice[0], parkway: practice[1] };
       const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' })
         .formatToParts(new Date());
@@ -95,62 +95,101 @@
       let labels;
       let selectedDate;
       let returnFocus;
-      let clinicBookingCopy;
+      let selectedCard;
+      practice.forEach(card => {
+        const button = card.querySelector('.scan-choice');
+        button.onclick = () => openBooking(null, button, card);
+      });
       const locale = () => document.documentElement.lang;
       const dateLabel = date => new Intl.DateTimeFormat(locale(), {
         timeZone: 'Asia/Shanghai', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
       }).format(new Date(`${date}T04:00:00Z`));
       const clinicName = clinic => clinic === 'ferguson-med'
         ? (labels['ferguson-med'] || 'Online consultation')
-        : clinics[clinic].querySelector('.clinic-name').textContent.replace(/^\d+\.\s*/, '');
+        : clinics[clinic].querySelector('h3').textContent.replace(/^\d+\.\s*/, '');
       const timeLabel = session => labels[session.time] || session.time;
 
-      function restoreClinicBookingCopy() {
-        if (!clinicBookingCopy) return;
-        document.getElementById('booking-help').textContent = clinicBookingCopy.help;
-        document.getElementById('booking-note').textContent = clinicBookingCopy.note;
-        clinicBookingCopy = undefined;
-      }
-
       function updateBooking() {
-        const session = sessionFor(selectedDate);
-        const image = session.clinic === 'ferguson-med'
-          ? document.getElementById('ferguson-med-booking-qr-source').cloneNode()
-          : clinics[session.clinic].querySelector('.appointment-qr-frame img').cloneNode();
-        image.removeAttribute('id');
-        image.removeAttribute('hidden');
-        if (session.clinic === 'ferguson-med') image.alt = labels.fergusonMedQrAlt || 'Ferguson Medical WeChat QR code';
-        image.removeAttribute('loading');
-        document.getElementById('booking-clinic').textContent = clinicName(session.clinic);
-        document.getElementById('booking-date').textContent = `${dateLabel(selectedDate)} · ${timeLabel(session)}`;
-        if (session.clinic === 'ferguson-med') {
-          if (!clinicBookingCopy) clinicBookingCopy = {
-            help: document.getElementById('booking-help').textContent,
-            note: document.getElementById('booking-note').textContent
-          };
-          document.getElementById('booking-help').textContent = labels.onlineBookingHelp;
-          document.getElementById('booking-note').textContent = labels.onlineBookingNote;
-        } else restoreClinicBookingCopy();
+        const session = selectedDate && sessionFor(selectedDate);
+        const card = session ? (session.clinic === 'ferguson-med' ? practice[2] : clinics[session.clinic]) : selectedCard;
+        const online = card.id === 'online-choice';
+        const copy = ({
+          zh: ['微信扫码直达吕明旭医生的出诊表。','微信扫码或从相册识别，添加 Ferguson Medical，由团队协助预约。','致电门诊','联系团队','实际号源以门诊确认为准。','需要协助预约？联系团队 →'],
+          fr: ['Scannez avec WeChat pour consulter les horaires de la Dre Lu-Ferguson.','Ajoutez Ferguson Medical sur WeChat pour prendre rendez-vous','Appeler','Nous écrire','Sous réserve de disponibilité.','Besoin d’aide ? Contactez-nous →'],
+          de: ['Mit WeChat scannen, um die Sprechzeiten von Dr. Lu-Ferguson zu sehen.','Ferguson Medical in WeChat hinzufügen','Anrufen','Kontakt','Termine nach Verfügbarkeit.','Hilfe bei der Buchung →'],
+          es: ['Escanee con WeChat para ver los horarios de la Dra. Lu-Ferguson.','Añada Ferguson Medical en WeChat para solicitar una cita','Llamar','Contacto','Sujeto a disponibilidad.','¿Necesita ayuda? Escríbanos →']
+        })[locale().split('-')[0]] || ['Scan in WeChat to open Dr. Lu-Ferguson’s schedule.','Scan or save to add Ferguson Medical on WeChat for booking assistance.','Call Clinic','Contact Our Team','Subject to clinic availability.','Need help booking? Contact our team →'];
+        const image = card.querySelector('img').cloneNode();
+        dialog.querySelector('#booking-clinic').textContent = card.querySelector('h3').textContent;
+        const date = dialog.querySelector('#booking-date');
+        date.textContent = session ? dateLabel(selectedDate) : card.querySelector('strong').textContent;
+        if (session) {
+          const time = document.createElement('span');
+          time.textContent = timeLabel(session);
+          date.append(time);
+        }
+        const detail = dialog.querySelector('#booking-detail');
+        detail.replaceChildren(...Array.from(card.querySelectorAll('address,.practice-note'), el => el.cloneNode(true)));
         dialog.querySelector('.booking-code').replaceChildren(image);
+        dialog.querySelector('[download]').href = image.src;
+        dialog.querySelector('#booking-help').textContent = copy[online ? 1 : 0];
+        const support = dialog.querySelector('#booking-support');
+        support.hidden = online;
+        support.textContent = copy[5];
+        const contact = dialog.querySelector('#booking-contact');
+        contact.href = online ? support.href : card.querySelector('a[href^="tel:"]').href;
+        contact.textContent = copy[online ? 3 : 2];
+        const note = dialog.querySelector('#booking-note');
+        note.hidden = online;
+        note.textContent = online ? '' : copy[4];
       }
-      function openBooking(date, button) {
+      function openBooking(date, button, card) {
+        selectedCard = card;
         selectedDate = date;
         returnFocus = button;
         updateBooking();
         dialog.showModal();
       }
+      const flexOnline = calendar.querySelector('.flex-online');
+      const teamButton = flexOnline.querySelector('button');
+      teamButton.onclick = () => openBooking(null, teamButton, practice[2]);
+      function refreshCards() {
+        const cursor = new Date(todayDate + 'T04:00:00Z');
+        const next = {};
+        const hour = Number(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Shanghai',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+        const last = [februaryClinicSchedulePeriod, onlineConsultationPeriod, ...workingPeriods].map(period => period.end).sort().pop();
+        while (cursor.toISOString().slice(0,10) <= last && (!next.parkway || !next["am-sino"])) {
+          const date = cursor.toISOString().slice(0,10);
+          const session = sessionFor(date);
+          if (session && session.clinic !== 'ferguson-med' && !next[session.clinic] && !(date === todayDate && hour >= 19 && ['parkway','ferguson-med'].includes(session.clinic))) next[session.clinic] = {date,session};
+          cursor.setUTCDate(cursor.getUTCDate()+1);
+        }
+        for (const [key,card] of Object.entries(clinics)) {
+          const upcoming = next[key];
+          const line = card.querySelector('strong');
+          if (!upcoming) {
+            line.textContent = labels.confirmClinic;
+            continue;
+          }
+          const day = new Intl.DateTimeFormat(locale(), {timeZone:'Asia/Shanghai',month:'short',day:'numeric',weekday:'short'}).format(new Date(upcoming.date+'T04:00:00Z'));
+          line.textContent = labels.nextSession + ' · ' + day + ' · ' + timeLabel(upcoming.session);
+        }
+      }
       function render() {
         heading.textContent = new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', year: 'numeric', month: 'long' })
           .format(new Date(Date.UTC(year, month, 1)));
         calendar.querySelector('.calendar-prev').disabled = `${year}-${String(month + 1).padStart(2, '0')}` === firstMonth;
-        calendar.querySelector('[data-calendar-online-note]').hidden = !(year === 2027 && month === 0);
+        flexOnline.hidden = Date.UTC(year,month,1) < Date.UTC(2027,1,1);
+        const monthDays = daysInMonth(year, month);
+        ['am-sino','parkway','ferguson-med'].forEach((key,i) => {
+          calendar.querySelectorAll('.calendar-hours p')[i].hidden = !monthDays.some(day => day.session?.clinic === key);
+        });
         weekdays.replaceChildren(...Array.from({ length: 7 }, (_, index) => {
           const day = document.createElement('span');
           day.textContent = new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', weekday: 'short' })
             .format(new Date(Date.UTC(2026, 9, 5 + index)));
           return day;
         }));
-        const monthDays = daysInMonth(year, month);
         days.replaceChildren(...monthDays.map(({ date, day, session, holiday }, index) => {
           const cell = document.createElement('li');
           cell.dataset.date = date;
@@ -210,19 +249,15 @@
       }
       dialog.addEventListener('close', () => {
         dialog.querySelector('.booking-code').replaceChildren();
-        restoreClinicBookingCopy();
+
         returnFocus?.focus();
       });
       return {
         update(copy) {
           labels = copy;
+          refreshCards();
           render();
-          if (dialog.open) {
-            // The page copy was just translated; preserve that fresh clinic
-            // wording before reapplying the online-consultation explanation.
-            clinicBookingCopy = undefined;
-            updateBooking();
-          }
+          if (dialog.open) updateBooking();
         }
       };
     }
