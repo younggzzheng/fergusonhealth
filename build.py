@@ -96,7 +96,10 @@ def build(revision, root=ROOT, output=None):
         if asset not in files:
             return url
         parts = urlsplit(url)
-        return urlunsplit(("", "", prefix + asset, parts.query, parts.fragment))
+        # The homepage is intentionally emitted at the site root rather than
+        # inside the revision directory, so detail pages must link back there.
+        output_path = "/index.html" if asset == "index.html" else prefix + asset
+        return urlunsplit(("", "", output_path, parts.query, parts.fragment))
 
     built = {}
     for name, data in files.items():
