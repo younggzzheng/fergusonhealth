@@ -131,7 +131,7 @@ html[lang=en] .hero .hero-life{font-style:italic}
 .hero-action-primary{background:#263d5d;color:#fff}
 .hero-action-primary:hover{background:#1a2d56}
 .hero-doctor{display:grid;gap:4px;margin-top:24px;color:#596d86;font:15px/1.45 var(--sans)}
-html[lang=en] .hero-doctor span{white-space:pre-line;text-wrap:balance}
+html:not([lang=zh-CN]) .hero-doctor span{white-space:pre-line;text-wrap:balance}
 .hero-doctor strong{color:#192f57;font-size:19px;font-weight:600}
 .hero-meet{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:7px 0;color:#213957;font:500 15px/1.5 var(--sans)}
 .hero-meet span:last-child{color:#a46b12}
