@@ -4,11 +4,11 @@
 .booking-dialog[open]{margin:auto;padding:28px 22px 21px;text-align:center;border-radius:20px;width:min(430px,94vw);max-height:94dvh}
 .booking-dialog form{position:absolute;right:6px;top:6px}
 .booking-dialog .booking-close{width:44px;height:44px;padding:0;font:26px/1 var(--sans);text-decoration:none;border-radius:50%}
-.booking-dialog .booking-close:focus-visible{outline:2px solid #966719;outline-offset:-5px}
+.booking-dialog .booking-close:focus-visible{outline:2px solid var(--gold-text);outline-offset:-5px}
 body:has(.appointment-calendar[data-pointer-focus]) .booking-close:focus{outline:none}
 #booking-clinic{font:600 27px/1.1 var(--serif);margin:0 19px;text-wrap:balance}
 #booking-date,#booking-help{font:600 15px/1.4 var(--sans);color:var(--ink);margin-top:12px;text-wrap:balance}
-#booking-date span{display:block;color:#855b19;font-size:14px}
+#booking-date span{display:block;color:var(--gold-text);font-size:15px}
 #booking-detail{margin-top:10px}
 #booking-detail address,#booking-detail p,#booking-note{font:14px/1.45 var(--sans);color:#53647b;margin:0}
 html[lang=en] .hero h1.practice-name{--brand-scale:.95}
@@ -21,8 +21,11 @@ html[lang=en] .hero h1.practice-name em{display:block;font-size:80%;letter-spaci
 #booking-contact[href^="tel:"]{width:auto;min-width:144px;padding-inline:26px}
 #booking-contact:hover{background:#304d73}
 .booking-actions [download]{padding:11px 14px;font:500 14px/1.5 var(--sans);color:#304d73;text-decoration:underline;text-underline-offset:4px}
-#booking-support{font:500 13px/1.6 var(--sans);color:#805619;text-underline-offset:3px}
-#locations-title{font:500 clamp(34px,4vw,58px)/1.1 var(--serif)}
+#booking-support{font:700 15px/1.6 var(--sans);color:var(--gold-text);text-underline-offset:3px}
+.locations-section.section-pad{padding-top:clamp(32px,4vw,60px)}
+#locations-title{font-size:var(--life-heading-size);margin-top:18px;text-wrap:balance}
+html[lang=zh-CN] #locations-title em{font-size:.78em}
+@media(max-width:600px){#locations-title{font-size:clamp(30px,8.6vw,44px);margin-top:14px}}
 .guide,.booking-help,.choice{font:16px/1.55 var(--sans);color:#52647b}
 .guide{margin:16px 0 30px}
 .choices{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -33,15 +36,15 @@ html[lang=en] .hero h1.practice-name em{display:block;font-size:80%;letter-spaci
 .choice address{font-style:normal}
 .choice p{margin:0;font:inherit}
 .choice .practice-note,.wechat-label{font-size:14px}
-.scan-choice{display:grid;justify-items:center;gap:6px;margin:auto 0 14px;padding:22px 0 0;background:none;border:0;font:500 14px var(--sans);color:#86590f;cursor:zoom-in}
+.scan-choice{display:grid;justify-items:center;gap:6px;margin:auto 0 14px;padding:22px 0 0;background:none;border:0;font:500 14px var(--sans);color:var(--gold-text);cursor:zoom-in}
 .scan-choice img{width:136px;height:136px;padding:6px;background:white}
 .choice a,.booking-help a{color:#1c385f;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 .booking-help{margin:24px 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 #locations .booking-help{margin:18px 0 4px}
 #locations .guide{margin:0;color:#596a7e;font-size:14px}
-#locations .calendar-summary-action{font-size:16px;letter-spacing:0;color:#855912}
-#locations summary:focus-visible{outline:2px solid #855912}
-#locations .scan-choice span{font-weight:600;font-size:16px}
+#locations .calendar-summary-action{font-weight:750;font-size:17px;letter-spacing:0;color:var(--gold-text)}
+#locations summary:focus-visible{outline:2px solid var(--gold-text)}
+#locations .scan-choice span:not(.wechat-label){font-weight:750;font-size:17px;text-decoration:underline;text-underline-offset:4px}
 #locations .choice strong{font-size:14px}
 #locations .choice a,#locations .scan-choice .wechat-label{font-size:14px;line-height:22px}
 #locations .scan-choice .wechat-label{color:#52647b;font-weight:400}
@@ -59,7 +62,7 @@ html[lang=en] .hero h1.practice-name em{display:block;font-size:80%;letter-spaci
   #locations .choice :is(address,.practice-note,a,.wechat-label,.scan-choice img){display:none}
   #locations .choice p[data-i18n=arrange]{font-size:13px;margin-top:4px;line-height:1.4}
   #locations .choice .scan-choice{margin:6px 0 0;padding:0;cursor:pointer}
-  #locations .scan-choice span{font-size:13px}
+  #locations .scan-choice span:not(.wechat-label){font-size:15px}
   #locations .scan-choice::after{content:"→";position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-size:20px}
   #locations .appointment-calendar{margin-top:0}
   #locations summary{padding-block:16px}
@@ -69,9 +72,9 @@ html[lang=en] .hero h1.practice-name em{display:block;font-size:80%;letter-spaci
 .site-header,.site-header .mobile-nav:not([hidden]){background:#edf2f8}
 #ferguson-med-booking-qr-source[hidden]{display:none!important}
 .site-header{position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(26,45,86,.1)}
-.desktop-nav .header-booking{color:var(--accent);font-weight:650}
+.desktop-nav .header-booking{color:var(--gold-text);font-weight:750}
 .desktop-nav .header-booking:after{background:currentColor;transform:scaleX(1)}
-.mobile-nav .header-booking{color:var(--accent);font-weight:650}
+.mobile-nav .header-booking{color:var(--gold-text);font-weight:750}
 html{scroll-padding-top:var(--sticky-header-offset)}
 /* Main navigation starts at each section edge, without the previous footer. */
 html:has(#care:target,#about:target,#locations:target,#work:target){scroll-padding-top:var(--sticky-header-offset)}
@@ -136,7 +139,7 @@ html[lang=en] .hero .hero-life{font-style:italic}
 html:not([lang=zh-CN]) .hero-doctor span{white-space:pre-line;text-wrap:balance}
 .hero-doctor strong{color:#192f57;font-size:19px;font-weight:600}
 .hero-meet{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:7px 0;color:#213957;font:500 15px/1.5 var(--sans)}
-.hero-meet span:last-child{color:#a46b12}
+.hero-meet span:last-child{color:var(--gold-text)}
 .hero-meet:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
 .hero-visual{align-self:stretch;min-height:320px;overflow:hidden;border-radius:26px;background:#e4e8ee}
 .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:78% center}
@@ -144,14 +147,14 @@ html:not([lang=zh-CN]) .hero-doctor span{white-space:pre-line;text-wrap:balance}
 /* Three established, higher-intent services lead the care list without adding a second marketing section. */
 .care-item-featured{order:-1;border-top:1px solid #cbd5e2!important}
 .care-item-featured summary h3{color:#263d5d}
-.care-book-link{display:inline-flex;align-items:center;margin:0 0 26px;padding-bottom:4px;border-bottom:1px solid currentColor;color:#a66d06;font-size:13px;font-weight:650}
+.care-book-link{display:inline-flex;align-items:center;margin:0 0 26px;padding-bottom:4px;border-bottom:1px solid currentColor;color:var(--gold-text);font-size:15px;font-weight:750}
 .care-book-link:hover{color:#263d5d}
 .care-service-link{display:inline-flex;margin:0 0 15px;padding-bottom:3px;border-bottom:1px solid #8f9caf;color:#263d5d;font-size:13px;font-weight:650}
 .care-service-link:hover{border-color:#263d5d}
-.profile-book-link{display:inline-flex;align-items:center;margin-top:24px;padding-bottom:4px;border-bottom:1px solid currentColor;color:#a66d06;font-size:13px;font-weight:650}
+.profile-book-link{display:inline-flex;align-items:center;margin-top:24px;padding-bottom:4px;border-bottom:1px solid currentColor;color:var(--gold-text);font-size:15px;font-weight:750}
 .profile-book-link:hover{color:#263d5d}
 .care-item .care-list li{position:relative;padding-left:15px}
-.care-item .care-list li:before{position:absolute;content:'';left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#bd862c}
+.care-item .care-list li:before{position:absolute;content:'';left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 
 /* Ordinary text, profile metadata and clinic contact details. */
 .about-copy>p:not(.lead),.profile-identity>p,
@@ -266,10 +269,21 @@ html:not([lang=zh-CN]) .hero-doctor span{white-space:pre-line;text-wrap:balance}
 .guide-zh{display:none}
 html[lang=zh-CN] .guide-zh{display:block;margin:14px 0 20px}
 .guide-zh h4{font-size:16px;margin:0 0 6px;color:var(--ink)}
-a.guide-zh,.guide-zh a{color:#805619;text-decoration:underline;text-underline-offset:5px;line-height:2}
+a.guide-zh,.guide-zh a{color:var(--gold-text);text-decoration:underline;text-underline-offset:5px;line-height:2}
 
 .care-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 32px;padding-bottom:26px}
 .care-actions a,html[lang=zh-CN] .care-actions .guide-zh{margin:0;padding-bottom:4px;line-height:1.5;font-size:13px;font-weight:650}
 html[lang=zh-CN] .care-actions .guide-zh{color:#263d5d;text-decoration:none;border-bottom:1px solid #8f9caf}
 .care-actions a::after{content:"\00a0→";margin-left:3px}
 @media(max-width:800px){.care-actions{flex-direction:column;align-items:flex-start}}
+.care-actions .care-book-link{font-size:15px;font-weight:750}
+
+.hero .hero-specialties,.hero .hero-doctor,.hero .hero-meet{font-size:16px}
+.care-item .care-list li,#about .about-copy>p,#about .profile-details .details-content p,.effort-item p,.plus-intro,.plus-specialties,.plus-values,.wecare-description{font-size:var(--reading-size);line-height:1.7}
+.about-copy .profile-identity p,.profile-details summary,.care-actions a,html[lang=zh-CN] .care-actions .guide-zh{font-size:16px}
+.work-feature .eyebrow{font-size:13px}
+.community-note,.wecare-shop,#locations .guide,#locations .choice strong,#locations .choice a,#locations .scan-choice .wechat-label,#locations .practice-note{font-size:var(--note-size)}
+@media(max-width:700px){
+ .hero .hero-specialties,.hero .hero-doctor,#locations .choice strong,#locations .choice p[data-i18n=arrange]{font-size:15px}
+ #locations .guide{font-size:14px}
+}

@@ -2,7 +2,7 @@ header,main{width:min(840px,90%);margin:auto}
 header,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 header{padding-block:10px;border-bottom:1px solid var(--line)}
 main{padding:clamp(28px,5vw,60px) 0;color:var(--body);line-height:1.8}
-.label{color:#885919;font-size:13px;letter-spacing:.1em}
+.label{color:var(--gold-text);font-size:15px;letter-spacing:.1em}
 html[lang] main h1{font:500 clamp(22px,5vw,42px)/1.4 "Songti SC",serif;color:var(--ink);letter-spacing:0;margin:12px 0}
 html[lang] main h2,caption{font:600 19px/1.5 var(--sans);letter-spacing:0;color:var(--ink);text-align:left}
 main>h2{margin-top:32px}
@@ -20,3 +20,7 @@ aside a{background:var(--ink);color:white;padding:10px 20px;border-radius:10px}
 footer{font-size:13px}
 footer a,header>a:last-child{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 @media(max-width:540px){main{font-size:14px}td,th{padding:10px 9px}aside{padding:18px}html[lang] main h2,caption{font-size:17px}}
+
+.cancer-guide-intro,.cancer-guide-note,td,th{font-size:var(--reading-size)}
+.cancer-guide-source{font-size:14px}
+@media(max-width:600px){td,th{font-size:15px}}
