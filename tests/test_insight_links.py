@@ -44,7 +44,7 @@ class InsightLinkTests(unittest.TestCase):
         self.assertNotIn("", links.articles)
         menopause = InsightLinks()
         menopause.feed((DRAFT / "menopause-midlife.html").read_text(encoding="utf-8"))
-        self.assertEqual(menopause.services, {"bone-health", "menopause-video"})
+        self.assertEqual(menopause.services, {"bone-health", "protein", "menopause-video"})
         self.assertFalse(home.services & menopause.services)
         self.assertEqual(set(links.articles), home.services | menopause.services)
         for topic, targets in links.articles.items():

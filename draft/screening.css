@@ -24,3 +24,14 @@ footer a,header>a:last-child{text-decoration:underline;text-underline-offset:4px
 .cancer-guide-intro,.cancer-guide-note,td,th{font-size:var(--reading-size)}
 .cancer-guide-source{font-size:14px}
 @media(max-width:600px){td,th{font-size:15px}}
+
+html:is([lang=en],[lang=fr],[lang=de]) main h1{font:500 clamp(36px,5vw,54px)/1.08 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+html:is([lang=en],[lang=fr],[lang=de]) main{font-size:17px;line-height:1.58}
+html:is([lang=en],[lang=fr],[lang=de]) main strong{color:var(--ink)}
+html:is([lang=en],[lang=fr],[lang=de]) main p+p{margin-top:16px}
+html:is([lang=en],[lang=fr],[lang=de]) .source-note,html:is([lang=en],[lang=fr],[lang=de]) footer{font-size:15px}
+html:is([lang=en],[lang=fr],[lang=de]) tbody th{width:16%}
+html:is([lang=en],[lang=fr],[lang=de]) aside a{white-space:nowrap}
+@media(max-width:600px){html:is([lang=en],[lang=fr],[lang=de]) main{font-size:16px}}
+html:is([lang=fr],[lang=de]) aside>div{flex:1 1 380px}html:is([lang=fr],[lang=de]) header{gap:10px;font-size:14px}html:is([lang=fr],[lang=de]) .label{color:#895400}
+html[lang=de] main{hyphens:auto;overflow-wrap:anywhere}html[lang=de] tbody th{white-space:normal;min-width:78px}html[lang=de] .label{font-size:13px}

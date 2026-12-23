@@ -4,6 +4,7 @@
   "en": {
     "relatedCare": "Related resources",
     "relatedboneTitle": "Silent bone loss after menopause",
+    "relatedproteinTitle": "After 50, protein matters more than you think",
     "relatedvideoTitle": "Mood swings or depression? Know the difference",
     "watchCare": "Video",
     "pageTitle": "Ferguson Menopause & Midlife Health | Shanghai",
@@ -56,6 +57,7 @@
   "zh": {
     "relatedCare": "相关内容",
     "relatedboneTitle": "绝经后的无声骨流失",
+    "relatedproteinTitle": "50岁之后，蛋白质比想象中更重要",
     "relatedvideoTitle": "情绪波动，还是抑郁？了解两者的区别",
     "watchCare": "视频",
     "pageTitle": "Ferguson 更年期与中年女性健康 | 上海",

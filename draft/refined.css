@@ -11,9 +11,9 @@ body:has(.appointment-calendar[data-pointer-focus]) .booking-close:focus{outline
 #booking-date span{display:block;color:var(--gold-text);font-size:15px}
 #booking-detail{margin-top:10px}
 #booking-detail address,#booking-detail p,#booking-note{font:14px/1.45 var(--sans);color:#53647b;margin:0}
-html[lang=en] .hero h1.practice-name{--brand-scale:.95}
+html[lang=en] .hero h1.practice-name{--brand-scale:1}
 html[lang=en] .hero h1.practice-name br{display:none}
-html[lang=en] .hero h1.practice-name em{display:block;font-size:80%;letter-spacing:-.02em;line-height:1.05}
+html[lang=en] .hero h1.practice-name em{display:block;font-size:76%;letter-spacing:-.02em;line-height:1.05}
 .booking-dialog .booking-code{width:min(208px,32dvh);margin:15px auto 0;padding:7px}
 #booking-help{font:400 14px/1.45 var(--sans);color:#52647b}
 .booking-actions{display:grid;justify-items:center;margin:15px 0 4px}
@@ -367,3 +367,9 @@ html[lang=zh-CN] #award-title{font-size:32px;letter-spacing:.05em}
 .ref-code img{margin:0 auto 12px;background:white;padding:6px}
 .care-list .care-topic{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#8091aa;text-underline-offset:4px}
 .care-list .care-topic:hover,.care-list .care-topic:focus-visible{text-decoration-color:var(--accent)}
+html:not([lang=en]) .us-guide{display:none}
+div:is(.us-guide,.fr-guide,.de-guide){margin:14px 0 20px}
+div:is(.us-guide,.fr-guide,.de-guide) h4{font-size:16px;margin:0 0 6px;color:var(--ink)}
+div:is(.us-guide,.fr-guide,.de-guide) a{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+html:not([lang=fr]) .fr-guide{display:none}
+html:not([lang=de]) .de-guide{display:none}
