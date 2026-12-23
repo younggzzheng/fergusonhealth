@@ -347,6 +347,18 @@
     en: ['Book an appointment with Dr. Ferguson','Schedules may change. Please confirm availability with the clinic.', 'Mon afternoon · Wed & Sat all day','Tue & Fri · 13:00–19:00','By appointment','Discuss symptoms or treatment options, or request a second opinion.','Book via WeChat','Call clinic','Contact our team','Need help booking?', 'View appointment calendar →', 'Save QR code','Next session','Check with the clinic'],
     zh: ['预约吕明旭医生','出诊安排可能调整，实际号源以门诊确认为准。','周一下午 · 周三、周六全天','周二、周五 · 13:00–19:00','提前预约','咨询症状、讨论治疗方案或寻求第二诊疗意见。','微信预约','致电门诊','联系团队','需要协助预约？','查看出诊月历 →','保存二维码','下次出诊','请联系门诊确认']
   };
+  const awardCopy = {
+    en: ['Recognition','Healthcare Provider of the Year','View certificate'],
+    zh: ['荣誉与认可','年度医疗中心','查看获奖证书'],
+    fr: ['Distinction','Prestataire de soins de l’année','Voir le certificat'],
+    de: ['Auszeichnung','Gesundheitsanbieter des Jahres','Urkunde ansehen'],
+    es: ['Reconocimiento','Proveedor de salud del año','Ver certificado']
+  };
+  const awardDialog = document.getElementById('award-original');
+  document.querySelector('.award-view').addEventListener('click', () => awardDialog.showModal());
+  awardDialog.addEventListener('click', event => {
+    if (event.target === awardDialog) awardDialog.close();
+  });
   const appointmentHeadings = {
     en: ['Appointments', 'Book an appointment<br><em>with Dr. Ferguson</em>'],
     zh: ['预约就诊', '预约吕明旭医生<br><em>选择适合您的就诊方式</em>'],
@@ -366,6 +378,10 @@
     ['bookTitle','guide','days0','days1','days2','arrange','bookWechat','callClinic','teamWechat','helpBook','showSchedule','saveCode','nextSession','confirmClinic'].forEach((key,i) => {
       translations[code][key] = (booking[code] || booking.en)[i];
     });
+    const strings = translations[code];
+    [strings.awardLabel, strings.awardTitle, strings.awardView] = awardCopy[code];
+    strings.awardRecipient = code === 'zh' ? '弗阁笙健康管理' : 'Ferguson Women’s Health';
+    strings.awardSource = code === 'zh' ? 'Time Out 上海 · 新生活大赏' : 'Time Out Shanghai · Love Awards';
     [translations[code].appointmentsLabel, translations[code].bookTitle] = appointmentHeadings[code];
     [translations[code].days2,translations[code].flexOnline,translations[code].teamWechat] = flexible[code];
     Object.assign(calendarTimes[code], {nextSession: translations[code].nextSession, confirmClinic: translations[code].confirmClinic});

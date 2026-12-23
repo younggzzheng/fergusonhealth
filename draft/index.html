@@ -234,6 +234,23 @@ Fellow of the American College of Obstetricians and Gynecologists (FACOG)</span>
       <p class="wrap section-closing" data-i18n="aboutClosing">Experience that listens. Care that feels personal.</p>
     </section>
 
+    <section class="recognition wrap" aria-labelledby="award-title">
+      <svg viewBox="0 0 100 100" aria-hidden="true" width="84" height="84">
+        <g id="award-sprig" fill="currentColor">
+          <path d="M55 91Q2 70 22 23" stroke="currentColor" stroke-width="1.7" fill="none"/>
+          <path d="M21 28Q20 15 35 8Q32 22 21 28M18 41Q7 34 11 20Q20 29 18 41M18 47Q19 34 32 29Q29 42 18 47M20 58Q6 53 4 39Q17 46 20 58M24 65Q18 54 30 43Q31 56 24 65M32 73Q16 74 9 60Q24 62 32 73M37 78Q26 69 34 55Q40 66 37 78M45 84Q30 91 20 80Q33 76 45 84"/>
+        </g>
+        <use href="#award-sprig" transform="translate(100 0) scale(-1 1)"/>
+        <path fill="currentColor" d="m50 29 4 12 13 .2-10 8 3.5 12L50 54l-10.5 7.2 3.5-12-10-8 13-.2Z"/>
+      </svg>
+      <div>
+        <p class="eyebrow" data-i18n="awardLabel">Recognition</p>
+        <h2 id="award-title" data-i18n="awardTitle">Healthcare Provider of the Year</h2>
+        <p class="award-credit"><span data-i18n="awardRecipient">Ferguson Women’s Health</span><span data-i18n="awardSource">Time Out Shanghai · Love Awards</span></p>
+      </div>
+      <button class="award-view" aria-haspopup="dialog" aria-controls="award-original"><span data-i18n="awardView">View certificate</span> ↗</button>
+    </section>
+
     <section id="locations" class="locations-section section-pad" aria-labelledby="locations-title">
       <div class="wrap">
         <p class="eyebrow section-label"><span class="brand-mark section-label-mark" aria-hidden="true"></span><span data-i18n="appointmentsLabel">Appointments</span></p>
@@ -408,5 +425,9 @@ Fellow of the American College of Obstetricians and Gynecologists (FACOG)</span>
     <a id="booking-support" href="mailto:info@fergusonhealth.com"></a>
   </dialog>
   <footer class="site-footer"><div class="wrap footer-main"><a class="brand-logo" href="#" aria-label="Back to top"><img src="assets/ferguson-logo.png" alt="Ferguson Women's Health · 弗阁笙健康管理" width="2481" height="1792"></a><p data-i18n="footerMessage" lang="en">Because We Care</p><a href="#main" class="back-top"><span data-i18n="backTop">Back to top</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="wrap footer-bottom"><span>© <span id="year">2026</span> Ferguson Women's Health</span></div></footer>
+  <dialog id="award-original" aria-labelledby="award-title">
+    <form method="dialog"><button type="submit" aria-label="Close" data-i18n-aria-label="calendarClose" autofocus>×</button></form>
+    <img src="assets/time-out-shanghai-2019.jpg" loading="lazy" alt="Time Out Shanghai Love Awards 2019 · Ferguson Women’s Health">
+  </dialog>
 </body>
 </html>
