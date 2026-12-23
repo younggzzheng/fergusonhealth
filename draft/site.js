@@ -67,7 +67,7 @@
       careSurgicalOpinion: '手术评估与第二意见',
       careSurgeryPage: '了解微创诊疗',
       carePelvicTitle: '盆底健康', carePelvicAssessment: '盆底功能评估', careIncontinence: '轻度尿失禁', carePostpartumPelvic: '产后盆底康复',
-      carePreventiveTitle: '女性预防保健', careBone: '骨密度评估与骨质疏松筛查', careCardiovascular: '心血管、代谢及骨骼健康评估', careMetabolicThyroid: '胆固醇、血糖及甲状腺功能评估', careChronic: '体重与生活方式管理', careLifestyle: '体重与生活方式医学',
+      carePreventiveTitle: '女性预防保健与癌症筛查', careBone: '骨密度评估与骨质疏松筛查', careCardiovascular: '心血管、代谢及骨骼健康评估', careMetabolicThyroid: '胆固醇、血糖及甲状腺功能评估', careChronic: '体重与生活方式管理', careLifestyle: '体重与生活方式医学',
       workEyebrow: '社区与教育', workTitle: '诊室之外，<br><em>分享与连接。</em>', workFeatureType: '携手关爱健康',
       effortCommunity: '社区健康教育', effortCommunityBody: '吕医生与团队经常开展女性健康主题的社区讲座，以清晰、实用的方式分享知识，也为提问和坦诚交流留出空间。',
       effortMDT: '多学科交流', effortMDTBody: '在合作医院的平台上，我们汇集不同专科的同仁，组织多学科团队（MDT）讨论，交流各自的视角，共同探讨复杂的临床问题。',
@@ -359,6 +359,44 @@
   awardDialog.addEventListener('click', event => {
     if (event.target === awardDialog) awardDialog.close();
   });
+  const relatedCareCopy = {
+    "zh": {
+        "relatedCare": "相关内容",
+        "watchCare": "视频",
+        "relatedboneTitle": "绝经后的无声骨流失",
+        "relatedvideoTitle": "情绪波动，还是抑郁？了解两者的区别",
+        "relatedendoTitle": "什么是子宫内膜异位症？",
+        "relatedproteinTitle": "50岁之后，蛋白质比想象中更重要",
+        "relatedfertilityTitle": "35岁之后的生育力"
+    },
+    "fr": {
+        "relatedCare": "À découvrir",
+        "watchCare": "Vidéo",
+        "relatedboneTitle": "La perte osseuse silencieuse après la ménopause",
+        "relatedvideoTitle": "Sautes d’humeur ou dépression ? Comprendre la différence",
+        "relatedendoTitle": "Qu’est-ce que l’endométriose ?",
+        "relatedproteinTitle": "Après 50 ans, les protéines comptent plus que vous ne le pensez",
+        "relatedfertilityTitle": "La fertilité après 35 ans"
+    },
+    "de": {
+        "relatedCare": "Zum Thema",
+        "watchCare": "Video",
+        "relatedboneTitle": "Stiller Knochenverlust nach den Wechseljahren",
+        "relatedvideoTitle": "Stimmungsschwankungen oder Depression? Den Unterschied verstehen",
+        "relatedendoTitle": "Was ist Endometriose?",
+        "relatedproteinTitle": "Nach 50 ist Eiweiß wichtiger, als Sie denken",
+        "relatedfertilityTitle": "Fertilität nach dem 35. Lebensjahr"
+    },
+    "es": {
+        "relatedCare": "Más información",
+        "watchCare": "Vídeo",
+        "relatedboneTitle": "La pérdida ósea silenciosa después de la menopausia",
+        "relatedvideoTitle": "¿Cambios de ánimo o depresión? Conoce la diferencia",
+        "relatedendoTitle": "¿Qué es la endometriosis?",
+        "relatedproteinTitle": "Después de los 50, las proteínas importan más de lo que crees",
+        "relatedfertilityTitle": "La fertilidad después de los 35 años"
+    }
+};
   const appointmentHeadings = {
     en: ['Appointments', 'Book an appointment<br><em>with Dr. Ferguson</em>'],
     zh: ['预约就诊', '预约吕明旭医生<br><em>选择适合您的就诊方式</em>'],
@@ -378,8 +416,8 @@
     ['bookTitle','guide','days0','days1','days2','arrange','bookWechat','callClinic','teamWechat','helpBook','showSchedule','saveCode','nextSession','confirmClinic'].forEach((key,i) => {
       translations[code][key] = (booking[code] || booking.en)[i];
     });
-    translations[code].endoWatch = {en:'Endometriosis video',zh:'子宫内膜异位症视频',fr:'Vidéo sur l’endométriose',de:'Endometriose-Video',es:'Vídeo sobre endometriosis'}[code] + ' · 0:58';
     const strings = translations[code];
+    Object.assign(strings, relatedCareCopy[code]);
     [strings.awardLabel, strings.awardTitle, strings.awardView] = awardCopy[code];
     strings.awardRecipient = code === 'zh' ? '弗阁笙健康管理' : 'Ferguson Women’s Health';
     strings.awardSource = code === 'zh' ? 'Time Out 上海 · 新生活大赏' : 'Time Out Shanghai · Love Awards';

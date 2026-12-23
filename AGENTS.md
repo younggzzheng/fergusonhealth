@@ -90,3 +90,7 @@ Cloud, not GitHub Pages. Start with `README.md` and `docs/OPERATIONS.md`.
   it to complete. The update is complete only when **Deploy and verify
   production** passes and its reported live revision equals that SHA; advisory
   browser-check warnings do not block completion.
+
+## Health Insights links
+
+For every new website article or video, link directly to its stable topic anchor from the relevant homepage service and include a localized appointment link to index.html#locations at the end. Preserve existing topic links. For WeChat articles, include a direct link to the original in the appropriate topic list. Check English and Chinese navigation on mobile and desktop.
