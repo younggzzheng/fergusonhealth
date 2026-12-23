@@ -267,3 +267,9 @@ html:not([lang=zh-CN]) .hero-doctor span{white-space:pre-line;text-wrap:balance}
 html[lang=zh-CN] .guide-zh{display:block;margin:14px 0 20px}
 .guide-zh h4{font-size:16px;margin:0 0 6px;color:var(--ink)}
 a.guide-zh,.guide-zh a{color:#805619;text-decoration:underline;text-underline-offset:5px;line-height:2}
+
+.care-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px 32px;padding-bottom:26px}
+.care-actions a,html[lang=zh-CN] .care-actions .guide-zh{margin:0;padding-bottom:4px;line-height:1.5;font-size:13px;font-weight:650}
+html[lang=zh-CN] .care-actions .guide-zh{color:#263d5d;text-decoration:none;border-bottom:1px solid #8f9caf}
+.care-actions a::after{content:"\00a0→";margin-left:3px}
+@media(max-width:800px){.care-actions{flex-direction:column;align-items:flex-start}}
