@@ -288,7 +288,7 @@ html[lang=zh-CN] .care-actions .guide-zh{color:#263d5d;text-decoration:none;bord
  #locations .guide{font-size:14px}
 }
 
-.recognition{display:flex;gap:28px;align-items:center;padding-block:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.recognition{background:#edf2f8;box-shadow:0 0 0 100vmax #edf2f8;clip-path:inset(0 -100vmax);display:flex;gap:28px;align-items:center;padding-block:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .recognition svg{flex:none;color:var(--accent)}
 .recognition .eyebrow{color:var(--body);font-size:13px}
 #award-title{font:500 clamp(32px,3vw,44px)/1.18 var(--serif);letter-spacing:-.025em;margin:6px 0 9px}
