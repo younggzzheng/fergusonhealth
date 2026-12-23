@@ -80,3 +80,64 @@ html[lang=en] .menopause-intro h2 em{margin-left:.22em}
 #menopause-resources{padding-block:36px 44px}
 #menopause-resources h2{font-size:clamp(30px,3vw,42px);margin:0 0 14px}
 #menopause-resources a{font-size:17px;line-height:1.5;min-height:44px}
+
+.menopause-cards details{border-top:1px solid var(--line)}
+.menopause-cards summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;padding:20px 0;color:var(--ink)}
+.menopause-cards summary::-webkit-details-marker{display:none}
+.menopause-scope .menopause-cards summary h3{margin:0;font:400 clamp(23px,2vw,27px)/1.3 var(--serif);color:#304969}
+.menopause-cards summary::marker{content:""}
+.menopause-cards summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.menopause-cards details[open] summary::after{background-size:100% 1.5px,0 0}
+.menopause-cards details p{padding-bottom:20px}
+
+/* Place the care plan beside a single list, so opening a topic moves only the rows below it. */
+.plan-layout{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:start}
+.plan-layout h2 em{display:block}
+.menopause-scope .plan-layout .menopause-cards{display:block;margin:0;border-bottom:1px solid var(--line)}
+.plan-layout .menopause-cards summary{padding:16px 0;color:#526888}
+.plan-layout .menopause-cards summary h3{font-size:clamp(23px,2vw,28px)}
+.plan-layout details[open] summary{padding-bottom:8px}
+.plan-layout details p{max-width:60ch;padding-right:24px}
+.menopause-prose article h3,.menopause-steps ol li strong{font:500 clamp(23px,2vw,28px)/1.25 var(--serif);color:#304969;letter-spacing:normal}
+.menopause-steps{background:#edf2f8}
+@media(max-width:900px){
+ .plan-layout{grid-template-columns:1fr;gap:22px}
+ .plan-layout .menopause-cards summary{padding-block:14px}
+ .plan-layout details p{padding-right:0}
+}
+
+/* Shared layout for assessment, care plan and follow-up. */
+.plan-layout .eyebrow{margin-bottom:12px}
+.plan-layout h2 em{margin-inline-start:0!important}
+.plan-layout .menopause-prose,.menopause-steps .plan-layout ol{
+  display:block;border:0;border-bottom:1px solid var(--line)
+}
+.plan-layout .menopause-prose article,.menopause-steps .plan-layout li{
+  border:0;border-top:1px solid var(--line);padding:16px 0
+}
+.plan-layout .menopause-prose h3,.menopause-steps .plan-layout li strong{
+  line-height:1.3;margin:0 0 8px
+}
+.plan-layout .menopause-prose p,.menopause-steps .plan-layout li span{
+  display:block;max-width:60ch;margin:0;line-height:1.6
+}
+
+.menopause-hero.wrap{width:100%;max-width:none;padding:0;gap:0;background:#203957;color:var(--paper);grid-template-columns:54% 46%}
+.menopause-hero-copy{padding:clamp(48px,5vw,92px) 4vw clamp(48px,5vw,92px) max(5vw,calc((100vw - 1264px)/2))}
+.menopause-hero-copy .eyebrow{color:#ffbc59;letter-spacing:.12em;font-size:14px}
+.menopause-hero h1{color:#fffaf2;font-size:clamp(46px,4.65vw,80px);text-wrap:balance}
+.menopause-hero h1 em{color:#c7d9eb}
+.menopause-hero .menopause-lead{color:#edf2f8;font-size:clamp(17px,1.32vw,21px);max-width:47ch}
+.menopause-hero .menopause-primary-cta{background:#fff8ec;color:#203957;border-radius:8px;gap:22px}
+.menopause-hero .menopause-primary-cta:after{content:"→";font-size:20px}
+.menopause-hero .menopause-primary-cta:hover{background:#ffdda7}
+.menopause-hero .menopause-hero-photo{align-self:stretch;position:relative;margin:0;height:auto;min-height:0;max-height:none;border-radius:0}
+.menopause-hero-photo img{position:absolute;inset:0;object-position:78% 40%}
+@media(max-width:900px){
+ .menopause-hero.wrap{grid-template-columns:1fr}
+ .menopause-hero .menopause-hero-photo{grid-row:1;height:clamp(180px,55vw,330px)}
+ .menopause-hero-copy{padding:30px 6vw 36px}
+ .menopause-hero-copy .eyebrow{font-size:12px;margin-bottom:14px}
+ .menopause-hero h1{font-size:clamp(32px,9vw,60px)}
+ .menopause-hero .menopause-lead{margin:18px 0 22px}
+}

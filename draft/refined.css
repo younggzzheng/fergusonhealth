@@ -285,7 +285,8 @@ html[lang=zh-CN] .care-actions .guide-zh{color:#263d5d;text-decoration:none;bord
  #locations .guide{font-size:14px}
 }
 
-.recognition{background:#edf2f8;box-shadow:0 0 0 100vmax #edf2f8;clip-path:inset(0 -100vmax);display:flex;gap:28px;align-items:center;padding-block:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-section{background:#edf2f8}
+.recognition{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);display:flex;gap:28px;align-items:center;padding-block:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .recognition svg{flex:none;color:var(--accent)}
 .recognition .eyebrow{color:var(--body);font-size:13px}
 #award-title{font:500 clamp(32px,3vw,44px)/1.18 var(--serif);letter-spacing:-.025em;margin:6px 0 9px}
@@ -373,3 +374,20 @@ div:is(.us-guide,.fr-guide,.de-guide) h4{font-size:16px;margin:0 0 6px;color:var
 div:is(.us-guide,.fr-guide,.de-guide) a{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
 html:not([lang=fr]) .fr-guide{display:none}
 html:not([lang=de]) .de-guide{display:none}
+
+/* Let the heading and biography follow the responsive column count. */
+#about .about-grid > :is(.section-heading, .about-copy) {
+  grid-area: auto;
+  margin-inline: 0;
+  max-width: none;
+}
+
+.extra-care{grid-column:1/-1}
+.extra-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:6px 0 28px}
+.extra-service{display:flex;flex-direction:column}
+.extra-service h4{font-size:20px;line-height:1.4;margin:0 0 12px;color:var(--ink)}
+.extra-service .care-list{flex:1}
+@media(max-width:960px){
+  .extra-services{grid-template-columns:1fr;gap:24px}
+  .extra-service+.extra-service{border-top:1px solid var(--line);padding-top:24px}
+}
