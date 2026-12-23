@@ -40,7 +40,7 @@
     "skip": "Skip to content",
     "backToCare": "Areas of care",
     "bookNow": "Book a consultation",
-    "heroAlt": "Dr. Michelle Lu-Ferguson in a clinical setting",
+    "heroAlt": "Dr. Michelle Lu-Ferguson in the operating room",
     "clinicCta": "Clinic consultation",
     "onlineCta": "Online consultation",
     "backHome": "Back to Ferguson Women's Health"
@@ -84,7 +84,7 @@
     "skip": "跳转到正文",
     "backToCare": "咨询领域",
     "bookNow": "预约咨询",
-    "heroAlt": "临床环境中的吕明旭医生",
+    "heroAlt": "手术室中的吕明旭医生",
     "clinicCta": "线下面诊",
     "onlineCta": "线上咨询",
     "backHome": "返回 Ferguson 女性健康首页"
