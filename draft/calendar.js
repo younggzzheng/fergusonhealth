@@ -88,10 +88,19 @@
         .formatToParts(new Date());
       const part = type => today.find(value => value.type === type).value;
       const todayDate = `${part('year')}-${part('month')}-${part('day')}`;
-      const firstMonth = workingPeriods[0].start.slice(0, 7);
-      const initialMonth = todayDate.slice(0, 7) < firstMonth ? firstMonth : todayDate.slice(0, 7);
-      let year = Number(initialMonth.slice(0, 4));
-      let month = Number(initialMonth.slice(5, 7)) - 1;
+      const last = [februaryClinicSchedulePeriod, onlineConsultationPeriod, ...workingPeriods].map(period => period.end).sort().pop();
+      const months = [];
+      const cursorMonth = new Date(todayDate.slice(0, 7) + '-01T00:00:00Z');
+      while (cursorMonth.toISOString().slice(0, 10) <= last) {
+        const year = cursorMonth.getUTCFullYear();
+        const month = cursorMonth.getUTCMonth();
+        const days = daysInMonth(year, month);
+        if (days.some(day => day.session && day.date >= todayDate)) months.push({year, month, days});
+        cursorMonth.setUTCMonth(month + 1);
+      }
+      let monthIndex = 0;
+      calendar.hidden = months.length === 0;
+      document.querySelectorAll('[data-calendar-link]').forEach(link => { link.hidden = calendar.hidden; });
       let labels;
       let selectedDate;
       let returnFocus;
@@ -157,7 +166,6 @@
         const cursor = new Date(todayDate + 'T04:00:00Z');
         const next = {};
         const hour = Number(new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Shanghai',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
-        const last = [februaryClinicSchedulePeriod, onlineConsultationPeriod, ...workingPeriods].map(period => period.end).sort().pop();
         while (cursor.toISOString().slice(0,10) <= last && (!next.parkway || !next["am-sino"])) {
           const date = cursor.toISOString().slice(0,10);
           const session = sessionFor(date);
@@ -176,11 +184,13 @@
         }
       }
       function render() {
+        if (!months.length) return;
+        const {year, month, days: monthDays} = months[monthIndex];
+        calendar.querySelector('.calendar-prev').disabled = monthIndex === 0;
+        calendar.querySelector('.calendar-next').disabled = monthIndex === months.length - 1;
         heading.textContent = new Intl.DateTimeFormat(locale(), { timeZone: 'UTC', year: 'numeric', month: 'long' })
           .format(new Date(Date.UTC(year, month, 1)));
-        calendar.querySelector('.calendar-prev').disabled = `${year}-${String(month + 1).padStart(2, '0')}` === firstMonth;
         flexOnline.hidden = Date.UTC(year,month,1) < Date.UTC(2027,1,1);
-        const monthDays = daysInMonth(year, month);
         ['am-sino','parkway','ferguson-med'].forEach((key,i) => {
           calendar.querySelectorAll('.calendar-hours p')[i].hidden = !monthDays.some(day => day.session?.clinic === key);
         });
@@ -237,13 +247,11 @@
           }
           return cell;
         }));
-        calendar.querySelector('.calendar-empty').hidden = monthDays.some(day => day.session);
       }
       for (const [selector, step] of [['.calendar-prev', -1], ['.calendar-next', 1]]) {
         calendar.querySelector(selector).addEventListener('click', () => {
-          const next = new Date(Date.UTC(year, month + step, 1));
-          year = next.getUTCFullYear();
-          month = next.getUTCMonth();
+          if (!months[monthIndex + step]) return;
+          monthIndex += step;
           render();
         });
       }
