@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const zh = {
+    endoEstimate: '视频中的“约 40%”指不孕女性中患有子宫内膜异位症的比例。', endoWHO: '世界卫生组织估计（25%–50%）', endoReview: '2025 年系统综述与荟萃分析（38%）',
+    endoTitle: '什么是子宫内膜异位症？', endoLabel: '英文视频 · 0:58', endoNav: '子宫内膜异位症',
     boneSource: 'NIAMS · 骨质疏松', fertilitySource: 'ASRM · 生育力评估', proteinSource: 'NIA · 健康膳食规划',
     languageChoice: '选择语言', topicsLabel: '健康主题', skip: '跳转到正文', back: '返回首页', eyebrow: '文章与视频', title: '健康知识',
     intro: '阅读官方微信公众号文章、健康主题摘要，观看更年期系列视频。',
@@ -24,6 +26,8 @@
     disclaimer: '内容仅供一般健康教育，不构成个体化医疗建议。文章摘要根据 Ferguson Health 提供的素材整理。个人健康问题应由具备资质的医疗专业人士评估。'
   };
   const fr = {
+    endoEstimate: 'Environ 40 % des femmes confrontées à l’infertilité souffrent d’endométriose.', endoWHO: 'Estimation de l’OMS (25–50 %)', endoReview: 'Revue systématique et méta-analyse de 2025 (38 %)',
+    endoTitle: 'Qu’est-ce que l’endométriose ?', endoLabel: 'Vidéo en anglais · 0:58', endoNav: 'Endométriose',
     boneSource: 'NIAMS · Ostéoporose', fertilitySource: 'ASRM · Évaluation de la fertilité', proteinSource: 'NIA · Planifier des repas sains',
     languageChoice: 'Choisir la langue', topicsLabel: 'Thèmes de santé', skip: 'Aller au contenu', back: 'Retour à l’accueil', eyebrow: 'Articles et vidéos', title: 'Mieux comprendre sa santé',
     intro: 'Découvrez les articles de notre compte officiel WeChat, de courts résumés et notre vidéo sur la ménopause.',
@@ -47,6 +51,8 @@
     disclaimer: 'Ces contenus sont destinés à l’éducation générale et ne constituent pas un avis médical individuel. Les résumés d’articles sont adaptés de documents fournis par Ferguson Health. Vos questions de santé personnelles nécessitent une évaluation par un professionnel de santé qualifié.'
   };
   const de = {
+    endoEstimate: 'Etwa 40 % der Frauen mit Infertilität haben Endometriose.', endoWHO: 'WHO-Schätzung (25–50 %)', endoReview: 'Systematische Übersicht und Metaanalyse 2025 (38 %)',
+    endoTitle: 'Was ist Endometriose?', endoLabel: 'Video auf Englisch · 0:58', endoNav: 'Endometriose',
     boneSource: 'NIAMS · Osteoporose', fertilitySource: 'ASRM · Fertilitätsdiagnostik', proteinSource: 'NIA · Gesunde Mahlzeiten planen',
     languageChoice: 'Sprache wählen', topicsLabel: 'Gesundheitsthemen', skip: 'Zum Inhalt springen', back: 'Zur Startseite', eyebrow: 'Artikel und Videos', title: 'Gesundheit verstehen',
     intro: 'Entdecken Sie Artikel unseres offiziellen WeChat-Kontos, kurze Themenübersichten und unser Video zu den Wechseljahren.',
@@ -70,6 +76,8 @@
     disclaimer: 'Nur zur allgemeinen Gesundheitsbildung, nicht als individuelle medizinische Beratung. Die Artikelübersichten wurden aus bereitgestellten Materialien von Ferguson Health erstellt. Ihre persönlichen Gesundheitsfragen erfordern eine Beurteilung durch eine qualifizierte medizinische Fachkraft.'
   };
   const es = {
+    endoEstimate: 'Alrededor del 40 % de las mujeres con infertilidad tienen endometriosis.', endoWHO: 'Estimación de la OMS (25–50 %)', endoReview: 'Revisión sistemática y metaanálisis de 2025 (38 %)',
+    endoTitle: '¿Qué es la endometriosis?', endoLabel: 'Vídeo en inglés · 0:58', endoNav: 'Endometriosis',
     boneSource: 'NIAMS · Osteoporosis', fertilitySource: 'ASRM · Evaluación de la fertilidad', proteinSource: 'NIA · Planificar comidas saludables',
     languageChoice: 'Elegir idioma', topicsLabel: 'Temas de salud', skip: 'Ir al contenido', back: 'Volver al inicio', eyebrow: 'Artículos y vídeos', title: 'Comprender tu salud',
     intro: 'Explora los artículos de nuestra cuenta oficial de WeChat, breves resúmenes y nuestro vídeo sobre la menopausia.',

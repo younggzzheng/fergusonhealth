@@ -378,6 +378,7 @@
     ['bookTitle','guide','days0','days1','days2','arrange','bookWechat','callClinic','teamWechat','helpBook','showSchedule','saveCode','nextSession','confirmClinic'].forEach((key,i) => {
       translations[code][key] = (booking[code] || booking.en)[i];
     });
+    translations[code].endoWatch = {en:'Endometriosis video',zh:'子宫内膜异位症视频',fr:'Vidéo sur l’endométriose',de:'Endometriose-Video',es:'Vídeo sobre endometriosis'}[code] + ' · 0:58';
     const strings = translations[code];
     [strings.awardLabel, strings.awardTitle, strings.awardView] = awardCopy[code];
     strings.awardRecipient = code === 'zh' ? '弗阁笙健康管理' : 'Ferguson Women’s Health';
