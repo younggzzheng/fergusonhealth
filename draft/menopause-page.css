@@ -1,3 +1,25 @@
+#menopause-main :is(h1,h2,h3){text-wrap:balance;letter-spacing:-.025em}
+#menopause-title{font-size:clamp(32px,4.9vw,82px);line-height:1.08}
+#menopause-main h2 em{color:#536889}
+#menopause-main .eyebrow{color:#885916}
+#menopause-main .menopause-hero-photo img{object-position:81% center}
+html[lang=zh-CN] #menopause-main :is(h1,h2,h3){line-height:1.38;letter-spacing:0}
+html[lang=zh-CN] #menopause-main em{font-style:normal}
+html[lang=zh-CN] #menopause-main h3{font-size:24px}
+.menopause-steps li{grid-template-columns: minmax(110px,32%) 1fr;gap:16px}
+@media(max-width:1050px){.menopause-booking-inner{flex-wrap:wrap;gap:25px}.menopause-steps li{grid-template-columns:1fr;gap:6px}}
+@media(max-width:800px){
+#menopause-title{font-size:clamp(28px,8.4vw,55px)}
+#menopause-main h2{font-size:clamp(29px,7.8vw,40px)}
+#menopause-main h3{font-size:26px}
+.menopause-hero-photo{min-height:0;height:76vw;max-height:420px}
+.menopause-hero{gap:24px;padding:34px 0}
+.menopause-intro-grid,.menopause-steps-grid{gap:22px}
+.menopause-lead{margin:16px 0 20px;font-size:16px}
+.menopause-header-actions{gap:10px}
+.menopause-book{padding:0 10px}
+}
+@media(max-width:365px){.menopause-header{flex-wrap:wrap;gap:6px;padding-block:10px}.menopause-header-actions{flex:1;justify-content:space-between}.menopause-book{font-size:12px}}
 .menopause-header{min-height:112px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.menopause-header-actions{display:flex;align-items:center;gap:26px;font-size:14px}.menopause-home{border-bottom:1px solid var(--ink);padding-bottom:5px}.menopause-languages{display:flex;gap:12px}.menopause-languages button{border:0;background:transparent;color:var(--body);padding:7px 0;cursor:pointer}.menopause-languages button[aria-pressed=true]{color:var(--ink);border-bottom:1px solid var(--ink)}.menopause-book,.menopause-primary-cta{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:0 28px;background:#294567;color:#fff;font-size:15px;font-weight:650}
 .menopause-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:76px;align-items:center;padding:68px 0 84px}.menopause-hero-copy .eyebrow,.menopause-intro .eyebrow,.menopause-scope .eyebrow,.menopause-steps .eyebrow,.menopause-booking .eyebrow{color:#a46f1d;margin-bottom:22px}.menopause-hero h1{font-size:clamp(55px,5.3vw,84px);margin:0;line-height:1.02}.menopause-hero h1 em{color:#61718f}.menopause-lead{max-width:570px;margin:26px 0 31px;color:var(--body);font-size:20px;line-height:1.6}.menopause-hero-photo{height:min(590px,44vw);min-height:430px;overflow:hidden;border-radius:28px;background:#e9edf3}.menopause-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:64% center}
 .menopause-intro{background:#edf2f8}.menopause-intro-grid,.menopause-steps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:96px}.menopause-intro h2,.menopause-scope h2,.menopause-steps h2,.menopause-booking h2{margin:0;font-size:clamp(42px,3.7vw,62px)}.menopause-prose{max-width:600px}.menopause-prose p,.menopause-booking p{font-size:17px;line-height:1.8;color:var(--body)}.menopause-prose p+p{margin-top:20px}.menopause-prose p:last-child{color:var(--ink)}

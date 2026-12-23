@@ -1,3 +1,9 @@
+html[lang] #procedure-title{font-size:clamp(33px,4.7vw,74px);letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+#procedure-title em{font-size:.81em}
+html[lang=zh-CN] #procedure-title{font-size:clamp(39px,5vw,72px);line-height:1.25}
+html[lang=zh-CN] .procedure-page em{font-style:normal}
+.procedure-cards h3,.procedure-page h2{text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:800px){html[lang] #procedure-title{font-size:clamp(30px,8vw,54px)}.procedure-lead{margin:16px 0 20px}}
 .procedure-header{min-height:112px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .procedure-header-actions{display:flex;align-items:center;gap:26px;font-size:14px}
 .procedure-home{border-bottom:1px solid var(--ink);padding-bottom:5px}
