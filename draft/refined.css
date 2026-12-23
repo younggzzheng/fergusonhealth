@@ -49,8 +49,6 @@ html[lang=zh-CN] #locations-title em{font-size:.78em}
 #locations .choice a,#locations .scan-choice .wechat-label{font-size:14px;line-height:22px}
 #locations .scan-choice .wechat-label{color:#52647b;font-weight:400}
 @media(min-width:901px){
-  #online-choice .scan-choice{margin-bottom:0}
-  #online-choice [data-i18n=teamWechat]{margin-top:6px;line-height:22px}
 }
 #locations .calendar-hours [hidden]{display:none}
 @media(max-width:900px){
@@ -59,11 +57,10 @@ html[lang=zh-CN] #locations-title em{font-size:.78em}
   #locations .choice{position:relative;align-items:start;text-align:left;padding:15px 36px 15px 16px;border-radius:14px}
   #locations .choice h3{font-size:23px;line-height:1.12}
   #locations .choice strong{font:500 13px/1.45 var(--sans);color:#52647b;margin:5px 0 0}
-  #locations .choice :is(address,.practice-note,a,.wechat-label,.scan-choice img){display:none}
+  #locations .choice :is(address,.practice-note,.phone-number,.wechat-label,.scan-choice img){display:none}
   #locations .choice p[data-i18n=arrange]{font-size:13px;margin-top:4px;line-height:1.4}
   #locations .choice .scan-choice{margin:6px 0 0;padding:0;cursor:pointer}
   #locations .scan-choice span:not(.wechat-label){font-size:15px}
-  #locations .scan-choice::after{content:"→";position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-size:20px}
   #locations .appointment-calendar{margin-top:0}
   #locations summary{padding-block:16px}
   #locations .booking-help{font-size:14px;gap:2px 8px}
@@ -330,5 +327,43 @@ html[lang=zh-CN] #award-title{font-size:32px;letter-spacing:.05em}
 .care-play::before{content:"";border:4px solid transparent;border-left:6px solid currentColor;border-right:none;margin-left:2px}
 .insight-article .insight-book{margin-top:20px;font-size:16px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);text-decoration:none}
 @media(max-width:700px){.care-resources a,.insight-article .insight-book{min-height:44px}}
+
+#locations .booking-options{font:18px/1.5 var(--sans);color:var(--body);margin:16px 0 0}
+.booking-methods{margin-top:auto;display:flex;align-items:center;flex-direction:column}
+#locations .booking-methods a{font-size:16px;line-height:1.45}
+#locations .booking-help{margin:28px 0 16px;justify-content:space-between;gap:8px 24px}
+.booking-help strong{color:var(--ink);font-size:19px}
+.booking-help p{margin:4px 0 0}
+.booking-help a{padding:10px 0}
+@media(max-width:900px){
+  #locations .booking-options{font-size:16px}
+  #locations .choice{padding:15px 16px 6px}
+  .booking-methods{flex-direction:row;flex-wrap:wrap;gap:0 22px;margin-top:4px}
+  #locations .booking-methods :is(button,a){min-height:44px;display:flex;align-items:center;margin:0;font-size:15px;line-height:22px}
+  #locations .booking-help{margin:20px 0 6px;gap:0;font-size:15px}
+}
+
+.referral-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.referral-link{font:600 15px/1.6 var(--sans);color:var(--ink);border-bottom:1px solid var(--accent);letter-spacing:0}
+#referrals h1{font-size:clamp(36px,4.3vw,70px);line-height:1.1}
+#referrals h2{font-size:clamp(32px,3.3vw,54px);line-height:1.2}
+#referrals .menopause-hero-photo{height:clamp(340px,35vw,480px);min-height:0}
+.ref-actions,.ref-grid{display:flex;gap:16px 26px;align-items:center;flex-wrap:wrap}
+.ref-actions button{border:0;cursor:pointer}
+.ref-actions [hidden]{display:none}
+.ref-grid{align-items:start;gap:36px 7%}
+.ref-grid>div{flex:1 1 330px}
+#referrals .eyebrow{color:var(--gold-text);margin-bottom:18px}
+#referrals .ref-grid p:not(.eyebrow),#coordination p{font:17px/1.6 var(--sans);color:var(--body);margin:12px 0;max-width:76ch}
+#referrals h3{font-size:23px;line-height:1.3}
+#referrals .ref-grid a+h3{margin-top:24px}
+#referrals .menopause-cards a{display:inline-block;margin-top:14px}
+#referrals #coordination p{margin:16px 0 24px}
+#copy-result:not(:empty){margin-top:14px;overflow-wrap:anywhere}
+@media(max-width:800px){#referrals .menopause-hero-photo{height:65vw}}
+@media(max-width:800px){#referrals .ref-grid h2{font-size:clamp(23px,6.7vw,32px)}}
+#coordination .ref-grid{align-items:center}
+.ref-code{width:min(100%,300px);text-align:center;margin:0 auto;font:15px/1.55 var(--sans);color:var(--ink)}
+.ref-code img{margin:0 auto 12px;background:white;padding:6px}
 .care-list .care-topic{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#8091aa;text-underline-offset:4px}
 .care-list .care-topic:hover,.care-list .care-topic:focus-visible{text-decoration-color:var(--accent)}

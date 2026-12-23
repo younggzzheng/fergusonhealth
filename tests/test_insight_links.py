@@ -15,7 +15,7 @@ class InsightLinks(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "section" and attrs.get("id") == "care":
+        if tag == "section" and attrs.get("id") in ("care", "menopause-resources"):
             self.in_services = True
         if tag == "article":
             self.article = attrs.get("id", "")
@@ -42,7 +42,11 @@ class InsightLinkTests(unittest.TestCase):
         links.feed((DRAFT / "insights.html").read_text(encoding="utf-8"))
         self.assertTrue(links.articles)
         self.assertNotIn("", links.articles)
-        self.assertEqual(set(links.articles), home.services)
+        menopause = InsightLinks()
+        menopause.feed((DRAFT / "menopause-midlife.html").read_text(encoding="utf-8"))
+        self.assertEqual(menopause.services, {"bone-health", "menopause-video"})
+        self.assertFalse(home.services & menopause.services)
+        self.assertEqual(set(links.articles), home.services | menopause.services)
         for topic, targets in links.articles.items():
             with self.subTest(topic=topic):
                 self.assertIn("index.html#locations", targets)

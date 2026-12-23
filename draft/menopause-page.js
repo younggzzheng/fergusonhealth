@@ -2,6 +2,10 @@
   'use strict';
   const copy = {
   "en": {
+    "relatedCare": "Related resources",
+    "relatedboneTitle": "Silent bone loss after menopause",
+    "relatedvideoTitle": "Mood swings or depression? Know the difference",
+    "watchCare": "Video",
     "pageTitle": "Ferguson Menopause & Midlife Health | Shanghai",
     "eyebrow": "DR. MICHELLE LU-FERGUSON · SHANGHAI",
     "title": "Ferguson Menopause<br><em>& Midlife Health</em>",
@@ -50,6 +54,10 @@
     "backHome": "Back to Ferguson Women's Health"
   },
   "zh": {
+    "relatedCare": "相关内容",
+    "relatedboneTitle": "绝经后的无声骨流失",
+    "relatedvideoTitle": "情绪波动，还是抑郁？了解两者的区别",
+    "watchCare": "视频",
     "pageTitle": "Ferguson 更年期与中年女性健康 | 上海",
     "eyebrow": "吕明旭医生 · 上海",
     "title": "Ferguson 更年期<br><em>与中年女性健康</em>",
@@ -98,6 +106,6 @@
     "backHome": "返回 Ferguson 女性健康首页"
   }
 };
-  const setLanguage = language => {const strings=copy[language];document.documentElement.lang=language==='zh'?'zh-CN':'en';document.title=strings.pageTitle;document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=strings[node.dataset.i18n];});document.querySelectorAll('[data-i18n-html]').forEach(node=>{node.innerHTML=strings[node.dataset.i18nHtml];});document.querySelectorAll('[data-i18n-alt]').forEach(node=>{node.alt=strings[node.dataset.i18nAlt];});document.querySelectorAll('[data-i18n-aria-label]').forEach(node=>{node.setAttribute('aria-label',strings[node.dataset.i18nAriaLabel]);});document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));localStorage.setItem('ferguson-menopause-language',language);};
-  document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.language)));setLanguage(localStorage.getItem('ferguson-menopause-language')==='zh'?'zh':'en');document.getElementById('year').textContent=String(new Date().getFullYear());
+  const setLanguage = language => {const strings=copy[language];document.documentElement.lang=language==='zh'?'zh-CN':'en';document.title=strings.pageTitle;document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=strings[node.dataset.i18n];});document.querySelectorAll('[data-i18n-html]').forEach(node=>{node.innerHTML=strings[node.dataset.i18nHtml];});document.querySelectorAll('[data-i18n-alt]').forEach(node=>{node.alt=strings[node.dataset.i18nAlt];});document.querySelectorAll('[data-i18n-aria-label]').forEach(node=>{node.setAttribute('aria-label',strings[node.dataset.i18nAriaLabel]);});document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));};
+  document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{setLanguage(button.dataset.language);try {localStorage.setItem('ferguson-language',button.dataset.language);} catch {}}));try {setLanguage(localStorage.getItem('ferguson-language')==='zh'?'zh':'en');} catch {setLanguage('en');}document.getElementById('year').textContent=String(new Date().getFullYear());
 })();

@@ -76,3 +76,7 @@ html[lang=en] .menopause-intro h2 em{margin-left:.22em}
 }
 @media(max-width:700px){.menopause-scope .menopause-cards{grid-template-columns:1fr}}
 .menopause-footer{font-size:14px}.menopause-book{font-size:15px}
+
+#menopause-resources{padding-block:36px 44px}
+#menopause-resources h2{font-size:clamp(30px,3vw,42px);margin:0 0 14px}
+#menopause-resources a{font-size:17px;line-height:1.5;min-height:44px}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Physician referrals for gynecologic care, surgery and second opinions at Ferguson Women's Health in Shanghai.">
+  <title>Refer a patient in Shanghai | Ferguson Women’s Health</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="refined.css">
+  <link rel="stylesheet" href="menopause-page.css?v=1">
+  <script src="referrals.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#referrals" data-i18n="skip">Skip to content</a>
+  <header class="menopause-header wrap">
+    <a class="brand-logo" href="index.html" aria-label="Ferguson Women's Health home" data-i18n-aria-label="homeLabel"><img src="assets/ferguson-logo.png" alt="Ferguson Women's Health · 弗阁笙健康管理" width="2481" height="1792"></a>
+    <div class="menopause-header-actions">
+      <a class="menopause-home" href="index.html#care" data-i18n="backToCare">Areas of care</a>
+      <div class="menopause-languages" role="group" aria-label="Choose language" data-i18n-aria-label="languageLabel"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="zh" aria-pressed="false">中文</button></div>
+      <a class="menopause-book" href="index.html#locations" data-i18n="bookNow">Book a consultation</a>
+    </div>
+  </header>
+
+  <main id="referrals">
+    <section class="wrap menopause-hero">
+      <div>
+        <p class="eyebrow" data-i18n="label">FOR REFERRING PHYSICIANS · SHANGHAI</p>
+        <h1 data-i18n-html="title">Refer a patient to<br><em>Dr. Michelle Lu-Ferguson</em></h1>
+        <p class="menopause-lead" data-i18n="intro">For a gynecologic assessment, a surgical opinion or ongoing menopause care, share the appointment link with your patient or contact our team about scheduling.</p>
+        <div class="ref-actions">
+          <button hidden type="button" class="menopause-primary-cta" id="share-booking" data-i18n="copy">Copy patient booking link</button>
+          <a class="referral-link" href="#coordination" data-i18n="contact">Contact our team ↓</a>
+        </div>
+        <div id="copy-result" role="status"></div>
+      </div>
+      <figure class="menopause-hero-photo"><img src="assets/dr-ferguson-lectern-talk.jpg" style="object-position:50% center" alt="Dr. Ferguson speaking at a lectern" data-i18n-alt="photo"></figure>
+    </section>
+    <section class="menopause-scope section-pad"><div class="wrap">
+      <p class="eyebrow" data-i18n="focus">01　CLINICAL FOCUS</p>
+      <h2 data-i18n="when">When to refer</h2>
+      <div class="menopause-cards">
+        <article><h3 data-i18n="gyn">Gynecologic assessment</h3><p data-i18n="gynBody">Abnormal uterine bleeding, pelvic pain, suspected endometriosis or abnormal cervical screening results.</p></article>
+        <article><h3 data-i18n="surgery">Surgery and second opinions</h3><p data-i18n="surgeryBody">Assessment of fibroids, endometrial polyps or ovarian cysts, including whether hysteroscopy or laparoscopy is appropriate.</p><a class="referral-link" href="minimally-invasive-procedures.html" data-i18n="procedures">Surgical options →</a></article>
+        <article><h3 data-i18n="hormones">Menopause and hormonal health</h3><p data-i18n="hormonesBody">Perimenopausal symptoms, hormone therapy decisions, irregular cycles and PMOS (formerly PCOS).</p><a class="referral-link" href="menopause-midlife.html" data-i18n="midlife">Menopause care →</a>　<a class="referral-link" href="pmos.html">PMOS →</a></article>
+      </div>
+    </div></section>
+    <section class="wrap ref-grid section-pad">
+      <div><p class="eyebrow" data-i18n="background">02　PROFESSIONAL BACKGROUND</p>
+      <h2 data-i18n="doctor">Michelle Lu-Ferguson, MD</h2>
+      <p data-i18n="credentials">Dr. Ferguson is an American board-certified OB/GYN and a Fellow of the American College of Obstetricians and Gynecologists (FACOG). She has practiced in both the United States and China.</p>
+      <a class="referral-link" href="index.html#about" data-i18n="profile">Clinical background →</a></div>
+      <div><p class="eyebrow" data-i18n="locations">03　SHANGHAI CLINICS</p>
+      <h3 data-i18n="am">Am-Sino Ding Xiang Clinic</h3><p data-i18n="amAddress">Building 6, 3F, 800 Hua Shan Road · Entrance on Zhen Ning Road</p>
+      <a class="referral-link" href="tel:+862131752500">+86 21 3175 2500</a>
+      <h3 data-i18n="park">Parkway MediCentre Xintiandi</h3><p data-i18n="parkAddress">3F, Shanghai Plaza, 138 Middle Huaihai Road</p>
+      <a class="referral-link" href="tel:4008196622">400 819 6622</a></div>
+    </section>
+    <section class="menopause-booking" id="coordination"><div class="wrap ref-grid"><div>
+      <h2 data-i18n="coord">Referral coordination</h2>
+      <p data-i18n="privacy">For scheduling questions, email your name, practice and preferred contact details. Please leave out patient identifiers and clinical records. If you need to share records or request follow-up, ask the team about the process and patient consent first.</p>
+      <div class="ref-actions"><a class="menopause-primary-cta" href="mailto:info@fergusonhealth.com?subject=Physician%20referral%20enquiry" data-i18n="email">Email the team</a>
+      <a class="referral-link" id="patient-link" href="index.html#locations" data-i18n="booking">Patient appointments →</a></div>
+    </div>
+    <figure class="ref-code"><img src="assets/ferguson-med-appointment-qr.jpg" width="164" height="164" alt="Ferguson Medical WeChat QR code" data-i18n-alt="qrAlt">
+    <figcaption><strong>Ferguson Medical · WeChat</strong><br><span data-i18n="qrHint">Scan or save this code to contact our team about a referral. Please don’t send patient records here.</span></figcaption></figure>
+    </div></section>
+  </main>
+  <footer class="menopause-footer wrap"><a href="index.html" data-i18n="home">Back to Ferguson Women’s Health</a><span>© Ferguson Women’s Health</span></footer>
+</body></html>

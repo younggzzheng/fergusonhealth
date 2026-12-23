@@ -411,7 +411,26 @@
     de: 'Gynäkologie · Minimalinvasive Chirurgie · Menopause · Kinderwunschberatung',
     es: 'Ginecología · Cirugía mínimamente invasiva · Menopausia · Asesoramiento en fertilidad'
   };
+  const assistanceCopy = {
+    zh: ['您可以通过微信、电话或邮件预约。','微信联系','邮件预约','从海外预约，或不熟悉微信？我们的团队可以协助您安排就诊。','邮件联系团队','预约吕明旭医生','姓名','首选门诊','希望就诊日期','联系电话','线上咨询'],
+    fr: ['Prenez rendez-vous par WeChat, téléphone ou e-mail.','Écrire sur WeChat','Par e-mail','Vous êtes à l’étranger ou peu à l’aise avec WeChat ? Notre équipe peut vous aider.','Écrire à notre équipe','Rendez-vous avec la Dre Ferguson','Nom','Clinique souhaitée','Date souhaitée','Téléphone','Consultation en ligne'],
+    de: ['Termine können Sie per WeChat, Telefon oder E-Mail vereinbaren.','Per WeChat','Per E-Mail','Sie buchen aus dem Ausland oder nutzen WeChat selten? Unser Team hilft Ihnen gerne.','E-Mail an unser Team','Terminanfrage bei Dr. Ferguson','Name','Gewünschte Klinik','Wunschtermin','Telefonnummer','Online-Beratung'],
+    es: ['Puede pedir cita por WeChat, teléfono o correo electrónico.','Por WeChat','Por correo','¿Está en el extranjero o no conoce WeChat? Nuestro equipo puede ayudarle a pedir cita.','Escribir al equipo','Cita con la Dra. Ferguson','Nombre','Clínica preferida','Fecha preferida','Teléfono','Consulta en línea'],
+    en: ['', '', '', '', '', 'Appointment Request – Dr. Ferguson','Name','Preferred clinic','Preferred date','Contact number','Online consultation']
+  };
+  function updateEmailLinks(code) {
+    const [, , , , , subject, name, clinic, date, phone, online] = assistanceCopy[code];
+    document.querySelectorAll('[data-email], #booking-support').forEach(link => {
+      const remote = link.dataset.email === 'online';
+      const fields = remote ? [name, date, phone] : [name, clinic, date, phone];
+      const body = fields.map(field => field + ': ').join('\r\n');
+      link.href = 'mailto:info@fergusonhealth.com?subject=' + encodeURIComponent(remote ? subject + ' – ' + online : subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
   for (const code of Object.keys(translations)) {
+    const t = translations[code];
+    t.referralLink = {en:'For referring physicians', zh:'医生转诊指南', fr:'Médecins correspondants', de:'Für zuweisende Ärzte', es:'Para médicos remitentes'}[code];
+    [t.bookingOptions,t.wechatContact,t.emailUs,t.assistance,t.emailTeam] = assistanceCopy[code];
     translations[code].heroSpecialties = specialties[code].split(' · ').map(item => item.replaceAll(' ', '\u00a0')).join('\u00a0· ');
     ['bookTitle','guide','days0','days1','days2','arrange','bookWechat','callClinic','teamWechat','helpBook','showSchedule','saveCode','nextSession','confirmClinic'].forEach((key,i) => {
       translations[code][key] = (booking[code] || booking.en)[i];
@@ -434,6 +453,6 @@
       de: "Ferguson Women's Health | Gynäkologie & Geburtshilfe in Shanghai",
       es: "Ferguson Women's Health | Ginecología y obstetricia en Shanghái"
     },
-    onChange(code) { language = code; updateMenuLabel();  calendar.update(calendarTimes[code]); }
+    onChange(code) { language = code; updateEmailLinks(code); updateMenuLabel();  calendar.update(calendarTimes[code]); }
   });
 })();

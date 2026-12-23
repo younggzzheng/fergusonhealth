@@ -146,8 +146,8 @@
         support.hidden = online;
         support.textContent = copy[5];
         const contact = dialog.querySelector('#booking-contact');
-        contact.href = online ? support.href : card.querySelector('a[href^="tel:"]').href;
-        contact.textContent = copy[online ? 3 : 2];
+        contact.href = online ? card.querySelector("[data-email]").href : card.querySelector('a[href^="tel:"]').href;
+        contact.textContent = online ? card.querySelector("[data-email]").textContent : copy[2];
         const note = dialog.querySelector('#booking-note');
         note.hidden = online;
         note.textContent = online ? '' : copy[4];
