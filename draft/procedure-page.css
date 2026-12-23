@@ -13,10 +13,70 @@ html[lang=zh-CN] .procedure-page em{font-style:normal}
 .procedure-hero-copy .eyebrow,.procedure-intro .eyebrow,.procedure-scope .eyebrow,.procedure-steps .eyebrow,.procedure-booking .eyebrow{color:#a46f1d;margin-bottom:22px}
 .procedure-hero h1{font-size:clamp(55px,5.3vw,84px);margin:0;line-height:1.02}.procedure-hero h1 em{color:#61718f}.procedure-lead{max-width:570px;margin:26px 0 31px;color:var(--body);font-size:20px;line-height:1.6}
 .procedure-hero-photo{height:min(590px,44vw);min-height:430px;overflow:hidden;border-radius:28px;background:#e9edf3}.procedure-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
-.procedure-intro{background:#edf2f8}.procedure-intro-grid,.procedure-steps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:96px}.procedure-intro h2,.procedure-scope h2,.procedure-steps h2,.procedure-booking h2{margin:0;font-size:clamp(42px,3.7vw,62px)}.procedure-prose{max-width:600px}.procedure-prose p,.procedure-booking p{font-size:17px;line-height:1.8;color:var(--body)}.procedure-prose p+p{margin-top:20px}.procedure-prose p:last-child{color:var(--ink)}
+.procedure-intro{background:#edf2f8}.procedure-intro-grid,.procedure-steps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:96px}.procedure-intro h2,.procedure-scope h2,.procedure-steps h2,.procedure-booking h2{margin:0;font-size:clamp(42px,3.7vw,62px)}.procedure-prose{max-width:600px}.procedure-prose p,.procedure-booking p{font-size:17px;line-height:1.8;color:var(--body)}.procedure-prose p+p{margin-top:20px}
 .procedure-scope{background:var(--paper)}.procedure-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.procedure-cards article{padding:30px 34px 34px 0}.procedure-cards article:nth-child(even){padding-left:34px;border-left:1px solid var(--line)}.procedure-cards article:nth-child(n+3){border-top:1px solid var(--line)}.procedure-cards h3{font-size:32px;line-height:1.2;margin:0 0 17px}.procedure-cards p{font-size:16px;line-height:1.75;color:var(--body)}
 .procedure-steps{background:#f2f1ec}.procedure-steps ol{list-style:none;margin:0;padding:0;border-top:1px solid #d7d5ce}.procedure-steps li{display:grid;grid-template-columns:180px 1fr;gap:26px;padding:23px 0;border-bottom:1px solid #d7d5ce}.procedure-steps strong{font-size:16px;line-height:1.5}.procedure-steps span{color:var(--body);font-size:16px;line-height:1.65}
 .procedure-booking{background:#edf2f8;padding:78px 0}.procedure-booking-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:70px}.procedure-booking p{max-width:600px;margin-top:22px}.procedure-booking-actions{display:flex;gap:14px;flex-shrink:0}.procedure-secondary-cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1px solid #294567;color:#294567;font-size:15px;font-weight:650}
 .procedure-footer{display:flex;justify-content:space-between;gap:30px;padding:30px 0;color:var(--body);font-size:13px}.procedure-footer a{color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:3px}
 @media(max-width:1200px){.procedure-header-actions{gap:14px}.procedure-home{display:none}.procedure-book{padding:0 18px}.procedure-hero{gap:48px}}
 @media(max-width:800px){.procedure-header{min-height:96px}.procedure-header-actions{gap:15px}.procedure-home{display:none}.procedure-book{min-height:42px;padding:0 14px;font-size:13px}.procedure-languages{gap:9px}.procedure-hero,.procedure-intro-grid,.procedure-steps-grid{grid-template-columns:1fr;gap:38px}.procedure-hero{padding:45px 0 55px}.procedure-hero-photo{min-height:360px;height:105vw;max-height:510px}.procedure-lead{font-size:17px}.procedure-cards{grid-template-columns:1fr;margin-top:34px}.procedure-cards article,.procedure-cards article:nth-child(even){padding:24px 0;border-left:0}.procedure-cards article+article{border-top:1px solid var(--line)}.procedure-steps li{grid-template-columns:1fr;gap:8px}.procedure-booking{padding:58px 0}.procedure-booking-inner{display:block}.procedure-booking-actions{margin-top:30px;flex-direction:column}.procedure-footer{flex-direction:column;font-size:12px}.procedure-intro h2,.procedure-scope h2,.procedure-steps h2,.procedure-booking h2{font-size:44px}}
+
+/* Surgery sections */
+.procedure-steps.section-pad{padding-block:clamp(36px,4vw,64px)}
+.procedure-steps-grid{grid-template-columns:1fr;gap:28px}
+.procedure-steps .eyebrow{margin-bottom:12px}
+.procedure-steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);border-bottom:0}
+.procedure-steps li{display:block;border:0;padding:22px 0 0}
+.procedure-steps strong{display:block;font-size:21px;margin-bottom:8px}
+.procedure-steps span{font-size:18px;line-height:1.6}
+@media(min-width:901px){
+  .procedure-steps h2 br{display:none}
+  .procedure-steps h2 em{margin-inline-start:.22em}
+  html[lang=zh-CN] .procedure-steps h2 em{margin-inline-start:0}
+}
+@media(max-width:900px){
+  .procedure-steps ol{grid-template-columns:1fr;gap:0}
+  .procedure-steps li{padding:16px 0;border-bottom:1px solid #d7d5ce}
+  .procedure-steps strong{font-size:19px;margin-bottom:4px}
+  .procedure-steps span{font-size:17px}
+  .procedure-steps h2{font-size:clamp(32px,10vw,44px)}
+  .procedure-steps-grid{gap:20px}
+}
+
+.procedure-intro.section-pad,.procedure-scope.section-pad{padding-block:clamp(36px,4vw,64px)}
+.procedure-intro .eyebrow,.procedure-scope .eyebrow{margin-bottom:12px}
+.procedure-intro-grid{grid-template-columns:1fr;gap:28px}
+.procedure-intro h2 br{display:none}
+html[lang=en] .procedure-intro h2 em{margin-left:.22em}
+.procedure-prose,.procedure-scope .procedure-cards{display:grid;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);border:0}
+.procedure-scope .procedure-cards{margin-top:28px}
+.procedure-prose article,.procedure-scope .procedure-cards article{border:0;border-top:1px solid var(--line);padding:22px 0 0}
+.procedure-scope .procedure-cards article:nth-child(-n+3){padding-bottom:22px}
+.procedure-prose h3,.procedure-cards h3{font:700 21px/1.5 var(--sans);letter-spacing:normal;margin:0 0 8px;color:var(--ink)}
+.procedure-prose article p,.procedure-cards p{font-size:18px;line-height:1.6;color:var(--body)}
+.procedure-prose strong{color:var(--ink)}
+@media(max-width:1050px){
+ .procedure-scope .procedure-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .procedure-scope .procedure-cards article:nth-child(4){padding-bottom:22px}
+}
+@media(max-width:900px){
+ .procedure-prose{grid-template-columns:1fr}
+ .procedure-intro-grid{gap:20px}
+ .procedure-scope .procedure-cards{margin-top:20px}
+ .procedure-prose article,.procedure-scope .procedure-cards article:nth-child(n){padding:16px 0}
+ .procedure-prose h3,.procedure-cards h3{font-size:19px;margin-bottom:4px}
+ .procedure-prose article p,.procedure-cards p{font-size:17px}
+ .procedure-intro h2,.procedure-scope h2{font-size:clamp(32px,10vw,44px)}
+}
+@media(max-width:700px){.procedure-scope .procedure-cards{grid-template-columns:1fr}}
+
+@media(min-width:1051px){
+ .procedure-scope .procedure-cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .procedure-scope .procedure-cards article:nth-child(n){grid-column:span 3;padding-bottom:22px}
+ .procedure-scope .procedure-cards article:nth-child(n+3):nth-child(-n+5){grid-column:span 2}
+ .procedure-scope .procedure-cards article:nth-last-child(-n+2){padding-bottom:0}
+}
+@media(min-width:701px) and (max-width:1050px){
+ .procedure-scope .procedure-cards article:nth-child(n){padding-block:18px}
+ .procedure-scope .procedure-cards article:last-child{grid-column:1/-1}
+}
