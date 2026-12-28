@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Validate the static site and build one immutable, revision-addressed release."""
+"""Validate the static site and build stable pages with immutable, revision-addressed assets."""
 import argparse
+from xml.etree import ElementTree as ET
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -13,6 +14,17 @@ ROOT = Path(__file__).resolve().parent
 EXTENSIONS = {".html", ".css", ".js", ".svg", ".jpg", ".jpeg", ".png", ".webp", ".woff", ".woff2", ".txt", ".mp4"}
 ATTRIBUTE = re.compile(r"\b(src|href|poster)\s*=\s*(['\"])(.*?)\2", re.IGNORECASE)
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
+
+
+SITE = "https://www.fergusonhealth.com"
+ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+ALIASES = {"minimally-invasive-procedures.html": "gynecological-surgery.html"}
+
+
+def public_path(name):
+    if not re.fullmatch(r"[a-z0-9-]+[.]html", name) or name == "preview.html":
+        raise ValueError(f"Unexpected public page: {name}")
+    return "/" if name == "index.html" else "/" + ALIASES.get(name, name)
 
 
 def sha256(data):
@@ -96,20 +108,27 @@ def build(revision, root=ROOT, output=None):
         if asset not in files:
             return url
         parts = urlsplit(url)
-        # The homepage is intentionally emitted at the site root rather than
-        # inside the revision directory, so detail pages must link back there.
-        output_path = "/index.html" if asset == "index.html" else prefix + asset
+        output_path = public_path(asset) if asset.endswith(".html") else prefix + asset
         return urlunsplit(("", "", output_path, parts.query, parts.fragment))
 
     built = {}
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for name, data in files.items():
         if name.endswith(".html"):
             text = ATTRIBUTE.sub(lambda m: f"{m[1]}={m[2]}{rewrite(m[3], name)}{m[2]}", data.decode())
+            page = public_path(name)
+            if text.count("</head>") != 1 or 'rel="canonical"' in text or page in built:
+                raise ValueError(f"Invalid or duplicate page: {name}")
+            ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + page
+            text = text.replace("</head>", f'<link rel="canonical" href="{SITE}{page}">\n</head>')
             text = text.replace("</head>", f'<meta name="build-revision" content="{revision}">\n</head>', 1)
             data = text.encode()
         elif name.endswith(".css"):
             data = CSS_URL.sub(lambda m: f'url("{rewrite(m[2], name)}")', data.decode()).encode()
-        built[("/index.html" if name == "index.html" else prefix + name)] = data
+        key = "/" + name if name == "index.html" else (page if name.endswith(".html") else prefix + name)
+        built[key] = data
+    built["/sitemap.xml"] = ET.tostring(sitemap, encoding="utf-8", xml_declaration=True)
+    built["/robots.txt"] = ROBOTS.encode()
     built["/preview.html"] = (root / "preview.html").read_bytes()
     manifest = {"revision": revision, "files": {name: sha256(data) for name, data in sorted(built.items())}}
     built["/release.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()

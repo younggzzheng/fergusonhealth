@@ -2002,15 +2002,15 @@ test('2027 homepage hero gives clear clinic and online consultation paths in eve
 });
 
 test('dedicated menopause and minimally invasive procedure pages retain bilingual booking paths', async ({ page }) => {
-  const release = '/releases/0123456789abcdef0123456789abcdef01234567/';
+  const release = '/';
   for (const [path, title, chineseTitle, expectedText] of [
-    ['menopause-midlife.html', 'Menopause & midlife health.', '更年期与中年女性健康。', 'Hormone therapy'],
-    ['minimally-invasive-procedures.html', 'Minimally invasive gynecologic procedures.', '微创妇科诊疗与咨询。', 'Urinary incontinence'],
+    ['menopause-midlife.html', 'Ferguson Menopause & Midlife Health', 'Ferguson 更年期与中年女性健康', 'Hormone therapy'],
+    ['gynecological-surgery.html', 'Gynecological Surgery & Minimally Invasive Procedures', '妇科手术与微创治疗', 'Urinary incontinence'],
   ]) {
     await page.goto(`${release}${path}`);
     expect((await page.locator('h1').innerText()).replace(/\s/g, '')).toBe(title.replace(/\s/g, ''));
     await expect(page.locator('body')).toContainText(expectedText);
-    await expect(page.getByRole('link', { name: 'Book a consultation' }).first()).toHaveAttribute('href', '/index.html#appointment-calendar');
+    await expect(page.getByRole('link', { name: 'Book a consultation' }).first()).toHaveAttribute('href', '/#locations');
     await page.locator('[data-language="zh"]').click();
     await expect(page.locator('h1')).toHaveText(chineseTitle);
     await assertNoOverflow(page);

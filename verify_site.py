@@ -79,7 +79,7 @@ def check_release(client, manifest):
     if hashlib.sha256(body).hexdigest() != manifest["files"]["/index.html"]:
         raise PropagationError("Live homepage hash differs from index.html")
     for path, expected in manifest["files"].items():
-        if path == "/preview.html" or Path(path).suffix not in (".html", ".css", ".js"):
+        if path == "/preview.html" or Path(path).suffix not in (".html", ".css", ".js", ".xml"):
             continue
         status, headers, body = client.request(path)
         if status == 404:

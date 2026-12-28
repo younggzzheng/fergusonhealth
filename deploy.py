@@ -10,7 +10,8 @@ import re
 import subprocess
 
 from alibaba import Alibaba
-from build import sha256
+from build import sha256, ROBOTS, SITE
+from xml.etree import ElementTree as ET
 from verify_site import Client, require, verify
 
 ENTRIES = ("preview.html", "release.json", "index.html")
@@ -27,9 +28,21 @@ def validate_build(folder):
     prefix = f"/releases/{manifest['revision']}/"
     for path, digest in manifest["files"].items():
         require(path.startswith("/") and ".." not in Path(path).parts, "Unsafe manifest path")
-        require(path in ("/index.html", "/preview.html") or path.startswith(prefix), "Asset is not in the immutable release")
+        if path.endswith(".html"):
+            require(bool(re.fullmatch(r"/[a-z0-9-]+[.]html", path)), "HTML needs a stable URL")
+        else:
+            require(path in ("/sitemap.xml", "/robots.txt") or path.startswith(prefix), "Invalid asset path")
         require(sha256((folder / path.lstrip("/")).read_bytes()) == digest, f"Build file differs from manifest: {path}")
     require("/index.html" in manifest["files"] and "/preview.html" in manifest["files"], "Build entry pages are missing")
+    pages = {SITE + ("/" if path == "/index.html" else path) for path in manifest["files"]
+             if path.endswith(".html") and path != "/preview.html"}
+    require({"/sitemap.xml", "/robots.txt"} <= manifest["files"].keys(), "Missing SEO files")
+    urls = [e.text for e in ET.parse(folder / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    require(sorted(urls) == sorted(pages), "Sitemap mismatch")
+    require((folder / "robots.txt").read_text() == ROBOTS, "Unexpected robots policy")
+    for url in pages:
+        html = (folder / (url[len(SITE)+1:] or "index.html")).read_text()
+        require(html.count('rel="canonical"') == 1 and f'rel="canonical" href="{url}"' in html, "Incorrect canonical")
     return manifest
 
 
@@ -37,7 +50,11 @@ def publish(folder, api=None, verifier=verify, browser=False):
     folder = Path(folder)
     manifest = validate_build(folder)
     api = api or Alibaba()
-    snapshots = {key: api.oss("GET", key) for key in ENTRIES}
+    # Stable pages are mutable. Snapshot them before writing anything.
+    details = sorted(path[1:] for path in manifest["files"] if path.endswith(".html") and path[1:] not in ENTRIES)
+    entries = tuple(details) + ("sitemap.xml", "robots.txt") + ENTRIES
+    refresh = REFRESH_PATHS + ["/" + key for key in entries if key not in ENTRIES]
+    snapshots = {key: api.oss("GET", key) for key in entries}
     try:
         previous = json.loads(snapshots["release.json"][0]) if snapshots["release.json"] else {}
     except (ValueError, TypeError):
@@ -52,7 +69,7 @@ def publish(folder, api=None, verifier=verify, browser=False):
     try:
         for path in sorted(manifest["files"]):
             key = path.lstrip("/")
-            if key not in ENTRIES:
+            if key not in entries:
                 data = (folder / key).read_bytes()
                 relative = path.removeprefix(f"/releases/{manifest['revision']}/")
                 source = f"/releases/{previous_revision}/{relative}"
@@ -64,27 +81,27 @@ def publish(folder, api=None, verifier=verify, browser=False):
                     print(f"Reused unchanged video {relative} from the previous release.", flush=True)
                 else:
                     api.oss("PUT", key, data, content_type(key), "private, no-store")
-        for key in ENTRIES:
+        for key in entries:
             changed = True
             api.oss("PUT", key, (folder / key).read_bytes(), content_type(key), "private, no-store")
-        api.refresh(REFRESH_PATHS)
+        api.refresh(refresh)
         verifier(manifest)
     except Exception:
         if changed:
             print("Deployment failed; restoring the previous entry pages.", flush=True)
             try:
-                for key in ENTRIES:
+                for key in entries:
                     snapshot = snapshots[key]
                     if snapshot is None:
                         api.oss("DELETE", key)
                     else:
                         data, headers = snapshot
                         api.oss("PUT", key, data, headers.get("Content-Type", content_type(key)), "private, no-store")
-                api.refresh(REFRESH_PATHS)
+                api.refresh(refresh)
                 session = Client()
                 for key, snapshot in snapshots.items():
                     # The retired preview URL redirects at the CDN; it never serves these bytes.
-                    if key == "preview.html":
+                    if key in ("preview.html", "robots.txt"):
                         continue
                     status, _, body = session.request("/" + key)
                     require(status == (404 if snapshot is None else 200), f"Rollback status failed: {key}")

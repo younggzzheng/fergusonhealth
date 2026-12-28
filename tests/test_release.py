@@ -52,7 +52,7 @@ class ReleaseTests(unittest.TestCase):
         (draft / "video.mp4").write_bytes(b"fixture-video")
         (draft / "insights.html").write_text('<html><head></head><body><a href="/#contact">Home</a><video controls preload="none" poster="portrait.svg"><source src="video.mp4" type="video/mp4"></video></body></html>')
         self.prepare()
-        html = (self.root / "dist" / "releases" / REVISION / "insights.html").read_text()
+        html = (self.root / "dist" / "insights.html").read_text()
         self.assertIn(f'poster="/releases/{REVISION}/portrait.svg"', html)
         self.assertIn(f'src="/releases/{REVISION}/video.mp4"', html)
         self.assertIn('href="/#contact"', html)
@@ -212,9 +212,25 @@ class ReleaseTests(unittest.TestCase):
     def test_uncertain_entry_upload_restores_previous_entry_pages(self):
         self.check_rollback(True)
 
+    def test_stable_detail_and_sitemap_across_revisions(self):
+        draft = self.root / "draft"
+        (draft / "minimally-invasive-procedures.html").write_text('<head></head><a href="index.html#contact">Book</a>')
+        with (draft / "index.html").open("a") as output:
+            output.write('<a href="minimally-invasive-procedures.html?lang=en#topic">Read</a>')
+        folder = self.root / "dist"
+        for revision in (REVISION, "b" * 40):
+            manifest = build(revision, self.root)
+            self.assertEqual(validate_build(folder), manifest)
+            self.assertIn('href="/gynecological-surgery.html?lang=en#topic"', (folder/"index.html").read_text())
+            self.assertIn('href="/#contact"', (folder/"gynecological-surgery.html").read_text())
+            self.assertFalse(list((folder/"releases").rglob("*.html")))
+            self.assertNotIn("/releases/", (folder/"sitemap.xml").read_text())
+
     def check_rollback(self, upload_failure):
+        (self.root/"draft"/"insights.html").write_text("<head></head>new")
+        (self.root/"draft"/"pmos.html").write_text("<head></head>new")
         self.prepare()
-        original = {"index.html": b"previous home", "preview.html": b"previous gate"}
+        original = {"insights.html": b"old", "sitemap.xml": b"old map", "index.html": b"previous home", "preview.html": b"previous gate"}
         objects = dict(original)
         mutations = []
         failed = False
@@ -242,6 +258,9 @@ class ReleaseTests(unittest.TestCase):
                 publish(self.root / "dist", api=api, verifier=verifier)
         self.assertEqual(objects["index.html"], original["index.html"])
         self.assertEqual(objects["preview.html"], original["preview.html"])
+        self.assertEqual(objects["insights.html"], b"old")
+        self.assertEqual(objects["sitemap.xml"], b"old map")
+        self.assertNotIn("pmos.html", objects)
         self.assertNotIn("release.json", objects)
         self.assertTrue(any(key.startswith("releases/") for key in objects))
         self.assertEqual([key for method, key in mutations if method == "PUT"][-1], "index.html")
