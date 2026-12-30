@@ -37,6 +37,9 @@ def validate_build(folder):
     pages = {SITE + ("/" if path == "/index.html" else path) for path in manifest["files"]
              if path.endswith(".html") and path != "/preview.html"}
     require({"/sitemap.xml", "/robots.txt"} <= manifest["files"].keys(), "Missing SEO files")
+    if "/intake-demo.html" in manifest["files"]:
+        require('<meta name="robots" content="noindex,nofollow,noarchive">' in (folder / "intake-demo.html").read_text(), "Missing demo noindex")
+        pages.remove(SITE + "/intake-demo.html")
     urls = [e.text for e in ET.parse(folder / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     require(sorted(urls) == sorted(pages), "Sitemap mismatch")
     require((folder / "robots.txt").read_text() == ROBOTS, "Unexpected robots policy")

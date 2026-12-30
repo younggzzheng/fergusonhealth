@@ -119,7 +119,8 @@ def build(revision, root=ROOT, output=None):
             page = public_path(name)
             if text.count("</head>") != 1 or 'rel="canonical"' in text or page in built:
                 raise ValueError(f"Invalid or duplicate page: {name}")
-            ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + page
+            if page != "/intake-demo.html":
+                ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + page
             text = text.replace("</head>", f'<link rel="canonical" href="{SITE}{page}">\n</head>')
             text = text.replace("</head>", f'<meta name="build-revision" content="{revision}">\n</head>', 1)
             data = text.encode()
