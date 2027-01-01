@@ -2,6 +2,7 @@
   'use strict';
   const copy = {
   "en": {
+    "hrtGuide": "Starting HRT",
     "relatedCare": "Related resources",
     "relatedboneTitle": "Silent bone loss after menopause",
     "relatedproteinTitle": "After 50, protein matters more than you think",
@@ -55,6 +56,7 @@
     "backHome": "Back to Ferguson Women's Health"
   },
   "zh": {
+    "hrtGuide": "开始激素治疗",
     "relatedCare": "相关内容",
     "relatedboneTitle": "绝经后的无声骨流失",
     "relatedproteinTitle": "50岁之后，蛋白质比想象中更重要",

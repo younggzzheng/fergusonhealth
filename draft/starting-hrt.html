@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting HRT · Ferguson Women’s Health</title>
+<meta name="description" content="Starting HRT · 开始激素治疗 | Starting HRT, a bilingual patient guide from Ferguson Women’s Health.">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="refined.css">
+<style>
+.wrap.hrt{max-width:800px;padding-block:clamp(32px,6vw,86px);overflow-wrap:anywhere}
+.hrt h1{font-size:clamp(38px,5vw,64px);line-height:1.13;margin:18px 0 34px}
+.hrt h2{font-size:clamp(26px,3vw,36px);line-height:1.25;margin:38px 0 12px}
+.hrt p:not(.eyebrow){font-size:18px;line-height:1.78;color:#495c72;margin:12px 0}
+.guide,.hrt summary{display:flex;align-items:center;gap:16px;border-top:1px solid #ced8df;padding:22px 0;font-size:20px;cursor:pointer}
+.guide span,.hrt summary:after{margin-left:auto}.hrt summary:after{content:"＋"}.hrt details[open] summary:after{content:"−"}
+.hrt details{margin-top:32px}.hrt details a{font-size:16px;text-decoration:underline}
+.hrt .insight-book{margin-top:32px}.insights-header{flex-wrap:wrap;gap:12px}
+</style></head><body>
+<header class="wrap insights-header"><a class="insights-home" href="/">Ferguson Women’s Health</a>
+<nav class="language-options"><a class="language-switch" href="?lang=en" lang="en">EN</a><a class="language-switch" href="?lang=zh" lang="zh-CN">中文</a></nav></header>
+<main class="wrap hrt"><div lang="en"><p class="eyebrow">Patient education · Menopause</p><h1>Starting HRT</h1><a class="guide" href="understanding-hrt.html?lang=en"><small>01</small> Understanding menopause hormone therapy <span>→</span></a><a class="guide" href="estradiol-gel.html?lang=en"><small>02</small> How to use estradiol gel <span>→</span></a><a class="guide" href="micronized-progesterone.html?lang=en"><small>03</small> Understanding micronized progesterone <span>→</span></a><a class="insight-book" href="index.html#locations">Book a consultation →</a></div><div lang="zh-CN" hidden><p class="eyebrow">患者教育 · 更年期</p><h1>开始激素治疗</h1><a class="guide" href="understanding-hrt.html?lang=zh"><small>01</small> 认识更年期激素治疗 <span>→</span></a><a class="guide" href="estradiol-gel.html?lang=zh"><small>02</small> 如何正确使用雌激素凝胶 <span>→</span></a><a class="guide" href="micronized-progesterone.html?lang=zh"><small>03</small> 认识微粒化黄体酮 <span>→</span></a><a class="insight-book" href="index.html#locations">预约咨询 →</a></div></main>
+<script>
+let lang=new URLSearchParams(location.search).get('lang');
+try{if(!lang)lang=localStorage.getItem('ferguson-language');else if(['en','zh'].includes(lang))localStorage.setItem('ferguson-language',lang)}catch{}
+if(lang==='zh'){document.documentElement.lang='zh-CN';document.title='开始激素治疗 · Ferguson Women’s Health'}
+document.querySelectorAll('main>div').forEach(el=>el.hidden=el.lang!==document.documentElement.lang);
+document.querySelectorAll('.language-switch').forEach(el=>el.setAttribute('aria-current',el.lang===document.documentElement.lang?'page':'false'));
+</script></body></html>
